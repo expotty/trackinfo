@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИнфоТрек — персональный тренажёр по информатике</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#fff; --text:#20263a; --muted:#68718a;
+  --primary:#5b5ce2; --primary2:#8586ff; --line:#e5e8f2;
+  --green:#16845b; --red:#c04455; --yellow:#a56a08; --soft:#eeefff;
+  --shadow:0 14px 40px rgba(35,45,90,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px;font-weight:700;transition:.18s}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--primary);color:white}.primary:hover{background:#4849c8;transform:translateY(-1px)}
+.secondary{background:var(--soft);color:var(--primary)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:21px;letter-spacing:-.5px}
+.logo{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#5b5ce2,#a4a5ff);color:white;font-size:23px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.pill{padding:7px 12px;background:#e9f8f1;color:var(--green);font-size:12px;font-weight:800;border-radius:99px}
+.hero{background:linear-gradient(125deg,#27295b,#5355c8 65%,#8586ff);border-radius:28px;padding:34px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"</>";position:absolute;right:36px;top:18px;font-size:110px;font-weight:900;color:#ffffff13;letter-spacing:-12px}
+.hero .eyebrow{font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:#d9d9ff;font-weight:800}
+.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.12;max-width:650px;margin:12px 0}
+.hero p{color:#e6e7ff;max-width:630px;margin:0 0 22px}
+.hero button{background:white;color:#4243b5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 28px}
+.stat,.panel,.topic-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 5px 18px #28345a06}
+.stat .num{font-size:27px;font-weight:850;letter-spacing:-1px}.stat .label{color:var(--muted);font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}
+h2{font-size:22px;margin:0;letter-spacing:-.5px} .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.topic-card{display:flex;gap:13px;align-items:flex-start}
+.topic-icon{width:43px;height:43px;border-radius:14px;background:#f0f0ff;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.topic-card h3{font-size:15px;margin:0 0 4px}.topic-card p{font-size:13px;color:var(--muted);margin:0}
+.note{background:#fff9e9;border:1px solid #f4e5b7;color:#755315;padding:14px 16px;border-radius:14px;font-size:13px;margin-top:20px}
+.hidden{display:none!important}
+.view{margin-top:20px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:10px}
+.progress{height:8px;background:#e8eaf4;border-radius:99px;overflow:hidden;margin-bottom:22px}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--primary),var(--primary2));width:0%;transition:width .25s}
+.question{font-size:21px;font-weight:800;line-height:1.35;margin:12px 0 18px}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap}.tag{background:#f0f1f8;border-radius:8px;padding:5px 9px;color:#5e6680;font-size:12px;font-weight:700}
+.q-body{color:#424b65;margin-bottom:18px}
+.code{background:#20243a;color:#e9eaff;border-radius:14px;padding:17px;overflow:auto;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;margin:14px 0}
+.options{display:grid;gap:10px}
+.option{border:1px solid var(--line);background:white;text-align:left;font-weight:600;color:var(--text);padding:14px 16px;border-radius:13px}
+.option:hover{border-color:var(--primary2);background:#fafaff}
+.option.selected{border:2px solid var(--primary);background:#f2f2ff}
+.option.correct{border-color:var(--green);background:#edfaf4}.option.wrong{border-color:var(--red);background:#fff0f2}
+.answer-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.answer-row input{flex:1;min-width:170px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:white}
+.feedback{margin-top:15px;padding:14px;border-radius:13px;font-size:14px}
+.feedback.good{background:#eaf8f1;color:#116c4a}.feedback.bad{background:#fff0f2;color:#a52f42}
+footer{padding:30px 0 10px;text-align:center;color:#8a91a6;font-size:12px}
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1050px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#results > .section-head,
+#results > #reviewList {
+  max-width: 1050px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.big-score{font-size:44px;font-weight:900;letter-spacing:-2px}
+.chart-wrap{height:230px;position:relative}
+canvas{width:100%;height:100%}
+.topic-result{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px}
+.topic-result:last-child{border:0}
+.review-item{border:1px solid var(--line);border-radius:15px;padding:17px;margin-top:12px}
+.review-item h3{font-size:15px;margin:0 0 8px}
+.review-item .solution{background:#f6f7fc;border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
+.review-item .user-answer{font-size:13px;color:var(--muted)}
+.auth-grid{
+  display:grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 480px);
+  gap:20px;
+  justify-content:center;
+  align-items:center;
+}
+.auth-panel{max-width:480px;margin:auto;width:100%}
+.auth-panel input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;margin:6px 0 12px}
+.small{font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242844;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:9}
+@media(max-width:760px){.wrap{padding:15px}.hero{padding:25px}.hero:after{right:10px;font-size:70px}.stats,.topics,.results-grid,.auth-grid{grid-template-columns:1fr}.header-actions .pill{display:none}.stat{padding:15px}.section-head{align-items:flex-start;flex-direction:column}.question{font-size:19px}}
+.auth-head{
+  max-width:980px;
+  margin:28px auto 14px;
+  align-items:center;}
+.topic-nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:14px;
+}
+.topic-nav a{
+  display:block;
+  padding:14px 16px;
+  border:1px solid rgba(130,110,220,.2);
+  border-radius:14px;
+  background:rgba(130,110,220,.07);
+  color:inherit;
+  text-decoration:none;
+  transition:.2s;
+}
+.topic-nav a:hover{
+  background:rgba(130,110,220,.15);
+  transform:translateY(-2px);
+}
+@media(max-width:600px){
+  .topic-nav{
+    grid-template-columns:1fr;
+  }
+}
+#logicCard,
+#algorithmsCard {
+  cursor: pointer;
+}
+
+/* Новые разделы платформы */
+.header-actions{flex-wrap:wrap;justify-content:flex-end}
+.header-actions .nav-link{padding:9px 12px;font-size:13px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.feature-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #28345a06}
+.feature-card h3{margin:8px 0 5px;font-size:16px}
+.feature-card p{margin:0;color:var(--muted);font-size:13px}
+.feature-card .feature-icon{font-size:25px}
+.filter-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:16px 0}
+.filter-row input,.filter-row select,.practice-input{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;color:var(--text)}
+.bank-list{display:grid;gap:10px;margin-top:14px}
+.bank-item{border:1px solid var(--line);background:#fff;border-radius:15px;padding:15px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.bank-item h3{font-size:15px;margin:0 0 6px}
+.bank-item p{margin:0;color:var(--muted);font-size:13px}
+.bank-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.bank-actions{display:flex;gap:8px;flex-wrap:wrap}
+.practice-session{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.practice-session .question{font-size:19px}
+.practice-options{display:grid;gap:9px;margin-top:14px}
+.practice-option{width:100%;text-align:left;background:#fff;border:1px solid var(--line);color:var(--text)}
+.practice-option.selected{border:2px solid var(--primary);background:#f4f4ff}
+.practice-option:disabled{opacity:1}
+.practice-option.correct{border-color:var(--green);background:#edfaf4}
+.practice-option.incorrect{border-color:var(--red);background:#fff0f2}
+.practice-feedback{padding:13px;border-radius:12px;margin-top:14px;font-size:14px}
+.practice-feedback.good{background:#eaf8f1;color:#116c4a}
+.practice-feedback.bad{background:#fff0f2;color:#a52f42}
+.progress-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}
+.progress-number{font-size:29px;font-weight:850;letter-spacing:-1px}
+.topic-progress{margin:12px 0}
+.topic-progress-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}
+.topic-progress-track{height:9px;border-radius:99px;background:#eceef7;overflow:hidden}
+.topic-progress-track span{height:100%;display:block;background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:99px}
+.help-list{display:grid;gap:12px}
+.help-item{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.help-item h3{font-size:16px;margin:0 0 6px}
+.help-item p{margin:0;color:var(--muted);font-size:14px}
+.empty-state{padding:22px;border:1px dashed #cfd3e5;border-radius:15px;color:var(--muted);text-align:center;background:#fafaff}
+@media(max-width:760px){
+ .feature-grid,.progress-cards{grid-template-columns:1fr}
+ .filter-row{grid-template-columns:1fr}
+ .bank-item{grid-template-columns:1fr}
+ .header-actions{gap:6px}
+ .header-actions .nav-link{padding:8px 9px;font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">⌘</div><span>ИнфоТрек</span></div>
+  <div class="header-actions">
+  <button class="ghost nav-link" id="theoryBtn">Теория</button>
+  <button class="ghost nav-link" id="practiceBtn">Практика</button>
+  <button class="ghost nav-link" id="progressBtn">Мой прогресс</button>
+  <button class="ghost nav-link" id="helpBtn">Помощь</button>
+  <span class="pill">ОГЭ · 9 КЛАСС</span>
+  <button class="ghost nav-link" id="authBtn">Войти</button>
+</div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="eyebrow">Твой персональный маршрут</div>
+    <h1>Информатика — по твоему уровню</h1>
+    <p>Пройди короткую диагностику, получи 5 заданий с адаптивной сложностью и узнай, какие темы стоит повторить перед ОГЭ.</p>
+    <button id="startBtn">Начать диагностику&nbsp; →</button>
+  </section>
+  <section class="stats">
+    <div class="stat"><div class="num">5 задач</div><div class="label">в персональной подборке</div></div>
+    <div class="stat"><div class="num">3 уровня</div><div class="label">от базового к продвинутому</div></div>
+    <div class="stat"><div class="num">Разбор</div><div class="label">решение после каждого теста</div></div>
+  </section>
+  <div class="section-head"><div><h2>Что умеет тренажёр</h2><div class="sub">Результаты влияют на следующие задания</div></div></div>
+  <div class="topics">
+    <div class="topic-card"><div class="topic-icon">🧭</div><div><h3>Диагностика знаний</h3><p>Определяет стартовый уровень по первым ответам.</p></div></div>
+    <div class="topic-card"><div class="topic-icon">🎯</div><div><h3>Персональные задания</h3><p>Подбирает следующую задачу по результатам предыдущих.</p></div></div>
+    <div class="topic-card"><div class="topic-icon">📈</div><div><h3>Анализ прогресса</h3><p>Показывает результат, темы для повторения и динамику ответов.</p></div></div>
+  </div>
+  <div class="section-head"><div><h2>Продолжи подготовку</h2><div class="sub">Выбирай следующий шаг после диагностики</div></div></div>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon">📚</div><h3>Банк заданий</h3><p>Выбирай тему и уровень сложности, решай задания из общей базы.</p><button class="secondary" style="margin-top:14px" onclick="show('practice')">Открыть практику →</button></article>
+    <article class="feature-card"><div class="feature-icon">🧠</div><h3>Работа над ошибками</h3><p>Возвращайся к заданиям, в которых раньше ошибался.</p><button class="secondary" style="margin-top:14px" onclick="openMistakesPractice()">Повторить ошибки →</button></article>
+    <article class="feature-card"><div class="feature-icon">📊</div><h3>Мой прогресс</h3><p>Смотри историю диагностик и результаты тематических тренировок.</p><button class="secondary" style="margin-top:14px" onclick="showProgress()">Посмотреть прогресс →</button></article>
+  </div>
+</main>
+<section id="theory" class="view hidden">
+  <div class="section-head">
+    <div>
+      <h2>Теория по информатике</h2>
+      <div class="sub">Изучай темы ОГЭ и закрепляй знания на практике</div>
+    </div>
+    <button class="ghost" id="theoryHomeBtn">На главную</button>
+  </div>
+  <div class="hero" style="margin-bottom:20px">
+    <div class="eyebrow">Твой учебный справочник</div>
+    <h1 style="font-size:32px">Разберись в информатике</h1>
+    <p>Выбирай интересующую тему, изучай основные правила и разбирай примеры решений.</p>
+  </div>
+  <div class="section-head">
+    <div>
+      <h2>Разделы обучения</h2>
+      <div class="sub">Выбери направление для изучения</div>
+    </div>
+  </div>
+  <div class="topics">
+    <div class="topic-card" id="numberSystemsCard" style="cursor:pointer">
+      <div class="topic-icon">🔢 </div>
+      <div>
+        <h3>Системы счисления</h3>
+        <p>Двоичная, десятичная и другие системы. Перевод чисел.</p>
+      </div>
+    </div>
+    <div class="topic-card" id="informationCard" style="cursor:pointer">
+      <div class="topic-icon">💻 </div>
+      <div>
+        <h3>Информация и её кодирование</h3>
+        <p>Объём информации, кодирование и единицы измерения.</p>
+      </div>
+    </div>
+    <div class="topic-card" id="networksCard" style="cursor:pointer">
+      <div class="topic-icon">🌐 </div>
+      <div>
+        <h3>Компьютерные сети</h3>
+        <p>Интернет, адресация и поиск информации.</p>
+      </div>
+    </div>
+    <div class="topic-card" id="spreadsheetsCard" style="cursor:pointer">
+      <div class="topic-icon">📊 </div>
+      <div>
+        <h3>Электронные таблицы</h3>
+        <p>Работа с данными, формулами и таблицами.</p>
+      </div>
+    </div>
+    <div class="topic-card" id="logicCard">
+      <div class="topic-icon">🧩 </div>
+      <div>
+        <h3>Логика</h3>
+        <p>Логические выражения, операции и таблицы истинности.</p>
+      </div>
+    </div>
+    <div class="topic-card" id="algorithmsCard">
+      <div class="topic-icon">⌨️ </div>
+      <div>
+        <h3>Алгоритмы и программирование</h3>
+        <p>Алгоритмы, исполнители, циклы и условия.</p>
+      </div>
+    </div>
+    <div class="topic-card" id="filesFormatsCard" style="cursor:pointer">
+      <div class="topic-icon">📁</div><div><h3>Файлы и форматы</h3><p>Расширения, типы файлов, пути и папки.</p></div>
+    </div>
+    <div class="topic-card" id="infoModelsCard" style="cursor:pointer">
+      <div class="topic-icon">🕸️</div><div><h3>Информационные модели</h3><p>Графы, таблицы, схемы и модели объектов.</p></div>
+    </div>
+    <div class="topic-card" id="searchInfoCard" style="cursor:pointer">
+      <div class="topic-icon">🔎</div><div><h3>Поиск информации</h3><p>Поисковые запросы и логические операции.</p></div>
+    </div>
+  </div>
+</section>
+<section id="information" class="view hidden">
+  <div class="section-head">
+    <div>
+      <h2>Информация и её кодирование</h2>
+      <div class="sub">Теоретический материал · ОГЭ по информатике</div>
+    </div>
+    <button class="ghost" id="informationBack">← К теории</button>
+  </div>
+  <div class="panel" style="margin-bottom:16px">
+    <h2>Содержание</h2>
+    <div class="topics">
+      <button class="secondary" onclick="document.getElementById('info-intro').scrollIntoView({behavior:'smooth'})">Введение</button>
+      <button class="secondary" onclick="document.getElementById('info-units').scrollIntoView({behavior:'smooth'})">Единицы информации</button>
+      <button class="secondary" onclick="document.getElementById('info-volume').scrollIntoView({behavior:'smooth'})">Объём информации</button>
+      <button class="secondary" onclick="document.getElementById('info-coding').scrollIntoView({behavior:'smooth'})">Кодирование</button>
+      <button class="secondary" onclick="document.getElementById('info-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button>
+      <button class="secondary" onclick="document.getElementById('info-practice').scrollIntoView({behavior:'smooth'})">Практика</button>
+    </div>
+  </div>
+  <div class="panel" id="info-intro">
+    <div class="eyebrow" style="color:var(--primary)">ТЕМА 02</div>
+    <h1 style="font-size:30px;margin:10px 0">Что такое информация?</h1>
+    <p>Информация — это сведения об окружающем мире, объектах, событиях и процессах, которые человек или компьютер может получать, хранить, передавать и обрабатывать.</p>
+    <p>В информатике информация представляется в виде данных. Компьютер работает с ними с помощью двоичного кода — последовательности нулей и единиц.</p>
+  </div>
+  <div class="panel" style="margin-top:16px" id="info-units">
+    <h2>1. Единицы измерения информации</h2>
+    <p>Минимальная единица информации — бит. Он может принимать одно из двух значений: 0 или 1.</p>
+    <div class="topic-result"><strong>1 бит</strong><span>0 или 1</span></div>
+    <div class="topic-result"><strong>1 байт</strong><span>8 бит</span></div>
+    <div class="topic-result"><strong>1 Кбайт</strong><span>1024 байта</span></div>
+    <div class="topic-result"><strong>1 Мбайт</strong><span>1024 Кбайта</span></div>
+    <div class="topic-result"><strong>1 Гбайт</strong><span>1024 Мбайта</span></div>
+    <p class="sub">Важно: в типичных школьных задачах ОГЭ используются соотношения, основанные на числе 1024.</p>
+  </div>
+  <div class="panel" style="margin-top:16px" id="info-volume">
+    <h2>2. Как вычислить объём информации?</h2>
+    <p>Если каждый символ кодируется одинаковым количеством бит, объём сообщения можно найти по формуле:</p>
+    <div class="code">I = K × i</div>
+    <p>Где:</p>
+    <ul>
+      <li><strong>I</strong> — информационный объём сообщения в битах;</li>
+      <li><strong>K</strong> — количество символов;</li>
+      <li><strong>i</strong> — количество бит на один символ.</li>
+    </ul>
+    <h3>Пример</h3>
+    <p>Сообщение содержит 20 символов. Каждый символ кодируется 8 битами. Найдём объём сообщения:</p>
+    <div class="code">I = 20 × 8 = 160 бит
+160 : 8 = 20 байт</div>
+    <p class="sub">Ответ: 160 бит, или 20 байт.</p>
+  </div>
+  <div class="panel" style="margin-top:16px" id="info-coding">
+    <h2>3. Кодирование информации</h2>
+    <p>Кодирование — это преобразование информации в форму, удобную для хранения, передачи или обработки.</p>
+    <p>Например, текст в компьютере представляется числовыми кодами символов. Изображения хранятся как набор пикселей, а звук — как цифровые данные.</p>
+    <h3>Равномерное кодирование</h3>
+    <p>При равномерном кодировании каждый символ занимает одинаковое количество бит.</p>
+    <div class="code">Если на символ отводится 8 бит,
+то 1 символ = 1 байт.
+10 символов = 10 × 8 = 80 бит.</div>
+    <h3>Неравномерное кодирование</h3>
+<p>При неравномерном кодировании разные символы могут иметь коды разной длины. Например, часто встречающимся символам можно назначать более короткие коды.</p>
+  </div>
+  <div class="panel" style="margin-top:16px" id="info-errors">
+    <h2>4. Типичные ошибки</h2>
+    <ul>
+      <li>Путаница между битами и байтами.</li>
+      <li>Забывают, что 1 байт = 8 бит.</li>
+      <li>Используют 1000 вместо 1024 в задачах, где требуется перевод между Кбайтами и байтами.</li>
+      <li>Забывают умножить количество символов на объём одного символа.</li>
+      <li>Не переводят результат в нужную единицу измерения.</li>
+    </ul>
+  </div>
+  <div class="panel" style="margin-top:16px" id="info-practice">
+    <div class="eyebrow" style="color:var(--primary)">ПРОВЕРЬ СЕБЯ</div>
+    <h2>Мини-тренировка</h2>
+    <p>Сообщение состоит из 15 символов. Каждый символ занимает 8 бит. Каков объём сообщения в байтах?</p>
+    <div class="topics">
+      <button class="secondary info-answer" data-answer="15">15 байт</button>
+      <button class="secondary info-answer" data-answer="120">120 байт</button>
+      <button class="secondary info-answer" data-answer="120bits">120 бит</button>
+      <button class="secondary info-answer" data-answer="30">30 байт</button>
+    </div>
+    <div id="infoPracticeFeedback" style="margin-top:14px"></div>
+  </div>
+</section>
+<section id="networks" class="view hidden">
+  <div class="section-head">
+    <div>
+      <h2>Компьютерные сети</h2>
+      <div class="sub">Теоретический материал · ОГЭ по информатике</div>
+    </div>
+    <button class="ghost" id="networksBack">← К теории</button>
+  </div>
+  <div class="panel" style="margin-bottom:16px">
+    <h2>Содержание</h2>
+    <div class="topics">
+      <button class="secondary" onclick="document.getElementById('net-intro').scrollIntoView({behavior:'smooth'})">Введение</button>
+      <button class="secondary" onclick="document.getElementById('net-types').scrollIntoView({behavior:'smooth'})">Виды сетей</button>
+      <button class="secondary" onclick="document.getElementById('net-devices').scrollIntoView({behavior:'smooth'})">Сетевое оборудование</button>
+      <button class="secondary" onclick="document.getElementById('net-address').scrollIntoView({behavior:'smooth'})">IP-адрес</button>
+      <button class="secondary" onclick="document.getElementById('net-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button>
+      <button class="secondary" onclick="document.getElementById('networkPractice').scrollIntoView({behavior:'smooth'})">Практика</button>
+    </div>
+  </div>
+  <div class="panel" id="net-intro">
+    <div class="eyebrow" style="color:var(--primary)">ТЕМА 03</div>
+    <h1 style="font-size:30px;margin:10px 0">Что такое компьютерная сеть?</h1>
+    <p>Компьютерная сеть — это объединение компьютеров и других устройств, которые могут обмениваться данными и совместно использовать ресурсы.</p>
+    <p>Например, благодаря сети несколько компьютеров могут использовать один принтер или получать доступ к общим файлам.</p>
+  </div>
+  <div class="panel" id="net-types" style="margin-top:16px">
+    <h2>1. Виды компьютерных сетей</h2>
+    <p>По территории, которую охватывает сеть, выделяют несколько основных видов.</p>
+    <h3>Локальная сеть (LAN)</h3>
+    <p>Объединяет устройства на небольшой территории: в кабинете, школе, офисе или доме.</p>
+    <h3>Глобальная сеть (WAN)</h3>
+    <p>Объединяет устройства и локальные сети на больших расстояниях. Пример — Интернет.</p>
+    <h3>Интернет</h3>
+    <p>Всемирная система взаимосвязанных компьютерных сетей, которая позволяет обмениваться информацией по всему миру.</p>
+  </div>
+  <div class="panel" id="net-devices" style="margin-top:16px">
+    <h2>2. Сетевое оборудование</h2>
+    <p>Для подключения устройств и передачи данных используются специальные устройства.</p>
+    <h3>Маршрутизатор (роутер)</h3>
+    <p>Передаёт данные между разными сетями и помогает устройствам подключаться к Интернету.</p>
+    <h3>Коммутатор</h3>
+    <p>Соединяет устройства внутри локальной сети и передаёт данные нужному устройству.</p>
+    <h3>Сетевая карта</h3>
+    <p>Обеспечивает подключение компьютера к сети.</p>
+    <h3>Модем</h3>
+    <p>Преобразует сигналы для передачи данных по каналу связи.</p>
+  </div>
+  <div class="panel" id="net-address" style="margin-top:16px">
+    <h2>3. IP-адрес</h2>
+    <p>IP-адрес — это числовой адрес устройства в сети, который используется для передачи данных нужному получателю.</p>
+    <h3>Пример IPv4-адреса</h3>
+    <div class="note">
+      <strong>192.168.1.10</strong>
+      <p>IPv4-адрес состоит из четырёх чисел от 0 до 255, разделённых точками.</p>
+    </div>
+    <p>IP-адрес помогает определить, куда необходимо доставить данные в компьютерной сети.</p>
+    <h3>Доменное имя</h3>
+    <p>Доменное имя — удобное для человека название интернет-ресурса, например example.com. Оно связано с IP-адресом через систему DNS.</p>
+  </div>
+  <div class="panel" id="net-errors" style="margin-top:16px">
+    <h2>4. Типичные ошибки</h2>
+    <ul>
+      <li>Путать локальную и глобальную сети.</li>
+      <li>Считать, что Интернет и Wi-Fi — одно и то же. Wi-Fi — технология беспроводного подключения.</li>
+      <li>Путать маршрутизатор и коммутатор.</li>
+      <li>Забывать, что IPv4-адрес состоит из четырёх числовых частей.</li>
+      <li>Путать IP-адрес с доменным именем.</li>
+    </ul>
+  </div>
+  <div class="panel" id="networkPractice" style="margin-top:16px">
+    <h2>5. Проверь свои знания</h2>
+    <p class="sub">Ответь на пять вопросов по теме компьютерных сетей.</p>
+    <div class="progress-top">
+      <span id="networkQuestionCount">Задание 1 из 5</span>
+      <span id="networkScore">Баллы: 0</span>
+    </div>
+    <div class="progress">
+      <span id="networkProgressBar" style="width:20%"></span>
+    </div>
+    <h3 id="networkQuestion">Загрузка задания...</h3>
+    <div id="networkAnswers" class="topics" style="margin-top:16px"></div>
+    <div id="networkPracticeFeedback" style="margin-top:14px"></div>
+    <button class="primary hidden" id="networkNextBtn" style="margin-top:16px">Следующее задание →</button>
+    <div id="networkPracticeResult" class="hidden" style="margin-top:16px"></div>
+  </div>
+</section>
+<section id="spreadsheets" class="view hidden">
+  <div class="section-head">
+    <div>
+      <h2>Электронные таблицы</h2>
+      <div class="sub">Теоретический материал · ОГЭ по информатике</div>
+    </div>
+    <button class="ghost" id="spreadsheetsBack">Назад к темам</button>
+  </div>
+<div class="panel" style="margin-bottom:16px">
+  <h2>Содержание</h2>
+  <div class="topics">
+    <button class="secondary" onclick="document.getElementById('sheet-intro').scrollIntoView({behavior:'smooth'})">Введение</button>
+    <button class="secondary" onclick="document.getElementById('sheet-cells').scrollIntoView({behavior:'smooth'})">Структура таблицы</button>
+    <button class="secondary" onclick="document.getElementById('sheet-formulas').scrollIntoView({behavior:'smooth'})">Формулы и функции</button>
+    <button class="secondary" onclick="document.getElementById('sheet-addressing').scrollIntoView({behavior:'smooth'})">Адресация ячеек</button>
+    <button class="secondary" onclick="document.getElementById('sheet-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button>
+    <button class="secondary" onclick="document.getElementById('spreadsheetPractice').scrollIntoView({behavior:'smooth'})">Практика</button>
+  </div>
+</div>
+  <div class="panel" id="sheet-intro">
+    <h3>1. Назначение электронных таблиц</h3>
+    <p>Электронные таблицы — программы для хранения, обработки и анализа данных, представленных в виде таблиц.</p>
+    <p>Они позволяют выполнять вычисления, сортировать данные, строить диаграммы и использовать формулы.</p>
+    <p><strong>Примеры программ:</strong> Microsoft Excel, Google Таблицы, LibreOffice Calc.</p>
+  </div>
+  <div class="panel" id="sheet-cells">
+    <h3>2. Структура таблицы</h3>
+    <p>Таблица состоит из строк, столбцов и ячеек.</p>
+    <ul>
+      <li><strong>Строки</strong> обозначаются числами: 1, 2, 3...</li>
+      <li><strong>Столбцы</strong> обозначаются буквами: A, B, C...</li>
+      <li><strong>Ячейка</strong> — место пересечения строки и столбца.</li>
+      <li><strong>Диапазон</strong> — группа ячеек.</li>
+    </ul>
+    <p>Адрес ячейки состоит из буквы столбца и номера строки. Например, <strong>B3</strong>.</p>
+    <p>Диапазон <strong>A1:A5</strong> включает ячейки от A1 до A5.</p>
+  </div>
+  <div class="panel" id="sheet-formulas">
+    <h3>3. Формулы и функции</h3>
+    <p>Любая формула в электронной таблице начинается со знака <strong>=</strong>.</p>
+    <p>Примеры:</p>
+    <ul>
+      <li><code>=A1+B1</code> — сложение значений двух ячеек.</li>
+      <li><code>=A1*B1</code> — умножение.</li>
+      <li><code>=SUM(A1:A5)</code> — сумма значений диапазона.</li>
+      <li><code>=AVERAGE(A1:A5)</code> — среднее арифметическое.</li>
+      <li><code>=MAX(A1:A5)</code> — наибольшее значение.</li>
+      <li><code>=MIN(A1:A5)</code> — наименьшее значение.</li>
+    </ul>
+  </div>
+  <div class="panel" id="sheet-addressing">
+    <h3>4. Адресация ячеек</h3>
+    <p>При копировании формул адреса ячеек могут изменяться.</p>
+    <ul>
+      <li><strong>Относительная ссылка:</strong> A1 — изменяется при копировании формулы.</li>
+      <li><strong>Абсолютная ссылка:</strong> $A$1 — не изменяется при копировании.</li>
+    </ul>
+    <p>Знак $ фиксирует столбец или строку.</p>
+    <p>Например, если формулу с адресом A1 скопировать на одну строку ниже, ссылка изменится на A2.</p>
+  </div>
+  <div class="panel" id="sheet-errors">
+    <h3>5. Типичные ошибки</h3>
+    <ul>
+      <li>Забыть поставить знак = перед формулой.</li>
+      <li>Указать неправильный адрес ячейки.</li>
+      <li>Ошибиться при выборе диапазона.</li>
+      <li>Перепутать относительную и абсолютную ссылки.</li>
+      <li>Использовать числа, записанные как текст.</li>
+    </ul>
+  </div>
+  <div class="panel" id="spreadsheetPractice">
+    <h3>Проверь себя</h3>
+    <p>Как записать формулу для вычисления суммы значений ячеек от A1 до A5?</p>
+    <div id="spreadsheetAnswers" class="answers">
+      <button class="answer-btn" data-answer="1">SUM(A1:A5)</button>
+      <button class="answer-btn" data-answer="2">=SUM(A1:A5)</button>
+      <button class="answer-btn" data-answer="3">=A1+A5</button>
+      <button class="answer-btn" data-answer="4">A1:A5=SUM</button>
+    </div>
+    <div id="spreadsheetPracticeFeedback"></div>
+  </div>
+</section>
+<section id="logic" class="view hidden">
+  <div class="section-head">
+    <div>
+      <h2>Логика</h2>
+      <div class="sub">Теоретический материал · ОГЭ по информатике</div>
+    </div>
+    <button class="ghost" id="logicBack">← К теории</button>
+  </div>
+  <div class="panel" style="margin-bottom:16px">
+    <h2>Содержание</h2>
+    <div class="topics">
+      <button class="secondary" onclick="document.getElementById('logic-intro').scrollIntoView({behavior:'smooth'})">Введение</button>
+      <button class="secondary" onclick="document.getElementById('logic-not').scrollIntoView({behavior:'smooth'})">Операция НЕ</button>
+      <button class="secondary" onclick="document.getElementById('logic-and').scrollIntoView({behavior:'smooth'})">Операция И</button>
+      <button class="secondary" onclick="document.getElementById('logic-or').scrollIntoView({behavior:'smooth'})">Операция ИЛИ</button>
+      <button class="secondary" onclick="document.getElementById('logic-tables').scrollIntoView({behavior:'smooth'})">Таблицы истинности</button>
+      <button class="secondary" onclick="document.getElementById('logic-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button>
+      <button class="secondary" onclick="document.getElementById('logicPractice').scrollIntoView({behavior:'smooth'})">Практика</button>
+    </div>
+  </div>
+  <div class="panel" id="logic-intro">
+    <h3>1. Что такое логика?</h3>
+    <p>Логика — раздел информатики, изучающий способы рассуждения и правила работы с логическими выражениями.</p>
+    <p><strong>Логическое высказывание</strong> — утверждение, которое может быть истинным или ложным.</p>
+    <p>Например:</p>
+    <ul>
+      <li>«2 + 2 = 4» — истинное высказывание.</li>
+      <li>«5 меньше 3» — ложное высказывание.</li>
+    </ul>
+    <p>В информатике истинность обычно обозначают числом 1, а ложность — числом 0.</p>
+  </div>
+  <div class="panel" id="logic-not">
+    <h3>2. Операция НЕ (отрицание)</h3>
+    <p>Операция НЕ меняет значение высказывания на противоположное.</p>
+    <ul>
+      <li>Если исходное высказывание истинно, результат ложный.</li>
+      <li>Если исходное высказывание ложно, результат истинный.</li>
+    </ul>
+    <p><strong>Пример:</strong> «Сегодня идёт дождь» → НЕ(«Сегодня идёт дождь»).</p>
+    <p>Таблица:</p>
+    <table>
+      <tr><th>A</th><th>НЕ A</th></tr>
+      <tr><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td></tr>
+    </table>
+  </div>
+  <div class="panel" id="logic-and">
+    <h3>3. Операция И (конъюнкция)</h3>
+    <p>Операция И даёт истинный результат только тогда, когда оба высказывания истинны.</p>
+    <p><strong>Пример:</strong> «Число больше 5 И меньше 10».</p>
+    <table>
+      <tr><th>A</th><th>B</th><th>A И B</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>1</td><td>1</td></tr>
+    </table>
+  </div>
+  <div class="panel" id="logic-or">
+    <h3>4. Операция ИЛИ (дизъюнкция)</h3>
+    <p>Операция ИЛИ даёт истинный результат, если хотя бы одно из высказываний истинно.</p>
+    <p><strong>Пример:</strong> «Число меньше 3 ИЛИ больше 8».</p>
+    <table>
+      <tr><th>A</th><th>B</th><th>A ИЛИ B</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>1</td><td>1</td></tr>
+    </table>
+  </div>
+  <div class="panel" id="logic-tables">
+    <h3>5. Таблицы истинности</h3>
+    <p>Таблица истинности показывает результат логического выражения при всех возможных значениях входящих в него переменных.</p>
+    <p>Если переменных две, существует четыре комбинации значений. Если три — восемь.</p>
+    <p>Количество комбинаций можно вычислить по формуле:</p>
+    <p><strong>2ⁿ</strong>, где n — количество переменных.</p>
+    <p><strong>Порядок выполнения операций:</strong></p>
+    <ol>
+      <li>Скобки.</li>
+      <li>НЕ.</li>
+      <li>И.</li>
+      <li>ИЛИ.</li>
+    </ol>
+  </div>
+  <div class="panel" id="logic-errors">
+    <h3>6. Типичные ошибки</h3>
+    <ul>
+      <li>Путать операции И и ИЛИ.</li>
+      <li>Считать, что ИЛИ требует истинности обоих высказываний.</li>
+      <li>Забывать, что НЕ меняет значение на противоположное.</li>
+      <li>Неправильно учитывать порядок выполнения операций.</li>
+      <li>Пропускать отдельные комбинации в таблице истинности.</li>
+    </ul>
+  </div>
+  <div class="panel" id="logicPractice">
+    <h3>Проверь себя</h3>
+    <div id="logicQuestionCount" class="sub"></div>
+    <div id="logicScore" class="sub"></div>
+    <h3 id="logicQuestion"></h3>
+    <div id="logicAnswers" class="answers"></div>
+    <div id="logicPracticeFeedback"></div>
+    <button class="secondary hidden" id="logicNextBtn">Следующий вопрос</button>
+    <div id="logicPracticeResult"></div>
+    <button class="secondary hidden" id="logicRestartBtn">Пройти ещё раз</button>
+  </div>
+</section>
+<section id="algorithms" class="view hidden">
+  <div class="section-head">
+    <div>
+      <h2>Алгоритмы и программирование</h2>
+      <div class="sub">Теоретический материал · ОГЭ по информатике</div>
+    </div>
+    <button class="ghost" id="algorithmsBack">← К теории</button>
+  </div>
+  <div class="panel" style="margin-bottom:16px">
+    <h2>Содержание</h2>
+    <div class="topics">
+      <button class="secondary" onclick="document.getElementById('alg-intro').scrollIntoView({behavior:'smooth'})">Понятие алгоритма</button>
+      <button class="secondary" onclick="document.getElementById('alg-properties').scrollIntoView({behavior:'smooth'})">Свойства алгоритмов</button>
+      <button class="secondary" onclick="document.getElementById('alg-types').scrollIntoView({behavior:'smooth'})">Виды алгоритмов</button>
+      <button class="secondary" onclick="document.getElementById('alg-flowchart').scrollIntoView({behavior:'smooth'})">Блок-схемы</button>
+      <button class="secondary" onclick="document.getElementById('alg-variables').scrollIntoView({behavior:'smooth'})">Переменные и команды</button>
+      <button class="secondary" onclick="document.getElementById('alg-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button>
+      <button class="secondary" onclick="document.getElementById('algPractice').scrollIntoView({behavior:'smooth'})">Практика</button>
+    </div>
+  </div>
+  <div class="panel" id="alg-intro">
+    <h3>1. Понятие алгоритма</h3>
+    <p><strong>Алгоритм</strong> — это точная последовательность команд, которая приводит к решению определённой задачи.</p>
+    <p>Пример алгоритма приготовления чая:</p>
+    <ol>
+      <li>Налить воду в чайник.</li>
+      <li>Вскипятить воду.</li>
+      <li>Положить чай в чашку.</li>
+      <li>Залить чай кипятком.</li>
+    </ol>
+    <p>Исполнитель алгоритма — человек, компьютер или устройство, которое выполняет команды.</p>
+  </div>
+  <div class="panel" id="alg-properties">
+    <h3>2. Свойства алгоритмов</h3>
+    <ul>
+      <li><strong>Дискретность</strong> — алгоритм состоит из отдельных шагов.</li>
+      <li><strong>Определённость</strong> — каждая команда должна быть понятной и однозначной.</li>
+      <li><strong>Понятность</strong> — команды должны быть доступны исполнителю.</li>
+      <li><strong>Результативность</strong> — выполнение алгоритма должно приводить к результату за конечное число шагов.</li>
+      <li><strong>Массовость</strong> — алгоритм может применяться к целому классу похожих задач.</li>
+    </ul>
+  </div>
+  <div class="panel" id="alg-types">
+    <h3>3. Виды алгоритмов</h3>
+    <p><strong>Линейный алгоритм</strong> — команды выполняются последовательно, одна за другой.</p>
+    <p>Пример: ввести два числа, сложить их и вывести результат.</p>
+    <p><strong>Разветвляющийся алгоритм</strong> — выбор действий зависит от условия.</p>
+    <p>Пример: если число больше нуля, вывести «Положительное», иначе — «Отрицательное или ноль».</p>
+    <p><strong>Циклический алгоритм</strong> — повторение команд несколько раз.</p>
+    <p>Пример: вывести числа от 1 до 10.</p>
+  </div>
+  <div class="panel" id="alg-flowchart">
+    <h3>4. Блок-схемы</h3>
+    <p>Блок-схема — графическое представление алгоритма с помощью специальных фигур.</p>
+    <ul>
+      <li><strong>Овал</strong> — начало или конец алгоритма.</li>
+      <li><strong>Прямоугольник</strong> — выполнение действия.</li>
+      <li><strong>Ромб</strong> — проверка условия.</li>
+      <li><strong>Параллелограмм</strong> — ввод или вывод данных.</li>
+      <li><strong>Стрелки</strong> — направление выполнения алгоритма.</li>
+    </ul>
+  </div>
+  <div class="panel" id="alg-variables">
+    <h3>5. Переменные и команды</h3>
+    <p><strong>Переменная</strong> — именованная область памяти, в которой хранится значение.</p>
+    <p>Например:</p>
+    <pre><code>a = 5
+b = 3
+c = a + b
+print(c)</code></pre>
+    <p>Результат выполнения программы — <strong>8</strong>.</p>
+    <p>Основные команды:</p>
+    <ul>
+    <li><code>input()</code> — ввод данных.</li>
+      <li><code>print()</code> — вывод данных.</li>
+      <li><code>if</code> — проверка условия.</li>
+      <li><code>else</code> — действие в противном случае.</li>
+      <li><code>for</code> и <code>while</code> — организация циклов.</li>
+    </ul>
+  </div>
+  <div class="panel" id="alg-errors">
+    <h3>6. Типичные ошибки</h3>
+    <ul>
+      <li>Нарушение порядка выполнения команд.</li>
+      <li>Неправильная запись условия.</li>
+      <li>Ошибка в количестве повторений цикла.</li>
+      <li>Использование переменной до присвоения ей значения.</li>
+      <li>Неправильное понимание того, как изменяются значения переменных.</li>
+    </ul>
+  </div>
+  <div class="panel" id="algPractice">
+    <h3>Проверь себя</h3>
+    <div id="algQuestionCount" class="sub"></div>
+    <div id="algScore" class="sub"></div>
+    <h3 id="algQuestion"></h3>
+    <div id="algAnswers" class="answers"></div>
+    <div id="algPracticeFeedback"></div>
+    <button class="secondary hidden" id="algNextBtn">Следующий вопрос</button>
+    <div id="algPracticeResult"></div>
+    <button class="secondary hidden" id="algRestartBtn">Пройти ещё раз</button>
+  </div>
+</section>
+
+<section id="filesFormats" class="view hidden">
+  <div class="section-head"><div><h2>Файлы и форматы</h2><div class="sub">Теоретический материал · ОГЭ по информатике</div></div><button class="ghost" onclick="show('theory')">← К теории</button></div>
+  <div class="panel" style="margin-bottom:16px"><h2>Содержание</h2><div class="topics">
+    <button class="secondary" onclick="document.getElementById('ff-intro').scrollIntoView({behavior:'smooth'})">Понятие файла</button>
+    <button class="secondary" onclick="document.getElementById('ff-ext').scrollIntoView({behavior:'smooth'})">Расширения</button>
+    <button class="secondary" onclick="document.getElementById('ff-path').scrollIntoView({behavior:'smooth'})">Пути и папки</button>
+    <button class="secondary" onclick="document.getElementById('ff-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button>
+    <button class="secondary" onclick="document.getElementById('ff-practice').scrollIntoView({behavior:'smooth'})">Практика</button>
+  </div></div>
+  <div class="panel" id="ff-intro"><div class="eyebrow" style="color:var(--primary)">ТЕМА 07</div><h2 style="margin:8px 0">Что такое файл?</h2><p><strong>Файл</strong> — именованная область данных на носителе информации. Файлы могут содержать текст, изображения, звук, видео, программы и другие данные.</p><p>Имя файла обычно состоит из основной части и расширения, которые разделяются точкой: <code>report.pdf</code>.</p></div>
+  <div class="panel" style="margin-top:16px" id="ff-ext"><h2>1. Расширения файлов</h2><p>Расширение помогает определить формат и тип содержимого файла.</p>
+    <div class="topic-result"><strong>.txt</strong><span>Обычный текст</span></div><div class="topic-result"><strong>.docx</strong><span>Текстовый документ</span></div><div class="topic-result"><strong>.xlsx</strong><span>Электронная таблица</span></div><div class="topic-result"><strong>.pptx</strong><span>Презентация</span></div><div class="topic-result"><strong>.jpg, .png</strong><span>Изображения</span></div><div class="topic-result"><strong>.mp3, .wav</strong><span>Звуковые файлы</span></div><div class="topic-result"><strong>.mp4</strong><span>Видеофайл</span></div><div class="topic-result"><strong>.pdf</strong><span>Документ для просмотра и печати</span></div>
+  </div>
+  <div class="panel" style="margin-top:16px" id="ff-path"><h2>2. Файлы, папки и пути</h2><p>Папки используются для организации файлов. Путь показывает последовательность папок, через которые нужно пройти, чтобы найти файл.</p><div class="code">D:\Учёба\Информатика\задание.docx
+
+D: — диск
+Учёба — папка
+Информатика — вложенная папка
+задание.docx — файл</div><p>В этом примере файл находится в папке «Информатика».</p></div>
+  <div class="panel" style="margin-top:16px" id="ff-errors"><h2>3. Типичные ошибки</h2><ul><li>Путают имя файла и его расширение.</li><li>Не учитывают, что путь может содержать несколько вложенных папок.</li><li>Считают, что одинаковое расширение гарантирует одинаковое содержимое файлов.</li><li>Неверно определяют папку, в которой расположен файл.</li></ul></div>
+  <div class="panel" style="margin-top:16px" id="ff-practice"><h2>Проверь себя</h2><p>Какое расширение обычно соответствует звуковому файлу?</p><div class="topics"><button class="secondary mini-theory-answer" data-correct="false">.xlsx</button><button class="secondary mini-theory-answer" data-correct="true">.mp3</button><button class="secondary mini-theory-answer" data-correct="false">.jpg</button><button class="secondary mini-theory-answer" data-correct="false">.docx</button></div><div id="ff-feedback" style="margin-top:12px"></div></div>
+</section>
+<section id="infoModels" class="view hidden">
+  <div class="section-head"><div><h2>Информационные модели</h2><div class="sub">Теоретический материал · ОГЭ по информатике</div></div><button class="ghost" onclick="show('theory')">← К теории</button></div>
+  <div class="panel" style="margin-bottom:16px"><h2>Содержание</h2><div class="topics">
+    <button class="secondary" onclick="document.getElementById('im-intro').scrollIntoView({behavior:'smooth'})">Понятие модели</button><button class="secondary" onclick="document.getElementById('im-types').scrollIntoView({behavior:'smooth'})">Виды моделей</button><button class="secondary" onclick="document.getElementById('im-graphs').scrollIntoView({behavior:'smooth'})">Графы</button><button class="secondary" onclick="document.getElementById('im-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button><button class="secondary" onclick="document.getElementById('im-practice').scrollIntoView({behavior:'smooth'})">Практика</button>
+  </div></div>
+  <div class="panel" id="im-intro"><div class="eyebrow" style="color:var(--primary)">ТЕМА 08</div><h2 style="margin:8px 0">Что такое информационная модель?</h2><p><strong>Модель</strong> — упрощённое представление объекта, процесса или явления, которое сохраняет важные для задачи свойства.</p><p>Информационная модель описывает объект с помощью информации: текста, чисел, таблиц, схем, графиков или рисунков.</p></div>
+  <div class="panel" style="margin-top:16px" id="im-types"><h2>1. Виды информационных моделей</h2><ul><li><strong>Текстовые</strong> — описание словами.</li><li><strong>Табличные</strong> — данные расположены в строках и столбцах.</li><li><strong>Графические</strong> — схемы, чертежи, карты и графики.</li><li><strong>Математические</strong> — формулы и выражения.</li></ul><p>Выбор модели зависит от задачи: например, расписание удобно представить таблицей, а связи между станциями метро — графом.</p></div>
+  <div class="panel" style="margin-top:16px" id="im-graphs"><h2>2. Графы</h2><p><strong>Граф</strong> состоит из вершин и рёбер. Вершины обозначают объекты, а рёбра — связи между ними.</p><ul><li><strong>Вершина</strong> — объект или пункт.</li><li><strong>Ребро</strong> — связь между двумя вершинами.</li><li><strong>Вес ребра</strong> — числовая характеристика связи, например расстояние или стоимость.</li><li><strong>Путь</strong> — последовательность вершин, соединённых рёбрами.</li><li><strong>Длина пути</strong> — количество рёбер или сумма их весов, если они заданы.</li></ul><div class="code">A — B — D
+ \  /
+  C
+
+Путь A → B → D содержит 2 ребра.</div><p>В задачах на кратчайший путь нужно сравнить возможные маршруты и выбрать маршрут с наименьшей суммарной длиной.</p></div>
+  <div class="panel" style="margin-top:16px" id="im-errors"><h2>3. Типичные ошибки</h2><ul><li>Путают количество вершин и количество рёбер.</li><li>Не учитывают вес каждого ребра.</li><li>Считают один и тот же путь несколько раз.</li><li>Забывают, что в ориентированном графе направление дуги имеет значение.</li></ul></div>
+  <div class="panel" style="margin-top:16px" id="im-practice"><h2>Проверь себя</h2><p>В графе путь проходит по рёбрам A–B, B–C и C–D. Сколько рёбер он содержит?</p><div class="topics"><button class="secondary mini-theory-answer" data-correct="false">2</button><button class="secondary mini-theory-answer" data-correct="true">3</button><button class="secondary mini-theory-answer" data-correct="false">4</button><button class="secondary mini-theory-answer" data-correct="false">5</button></div><div id="im-feedback" style="margin-top:12px"></div></div>
+</section>
+<section id="searchInfo" class="view hidden">
+  <div class="section-head"><div><h2>Поиск информации</h2><div class="sub">Теоретический материал · ОГЭ по информатике</div></div><button class="ghost" onclick="show('theory')">← К теории</button></div>
+  <div class="panel" style="margin-bottom:16px"><h2>Содержание</h2><div class="topics">
+    <button class="secondary" onclick="document.getElementById('si-intro').scrollIntoView({behavior:'smooth'})">Поисковые системы</button><button class="secondary" onclick="document.getElementById('si-operators').scrollIntoView({behavior:'smooth'})">Операторы</button><button class="secondary" onclick="document.getElementById('si-queries').scrollIntoView({behavior:'smooth'})">Запросы</button><button class="secondary" onclick="document.getElementById('si-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button><button class="secondary" onclick="document.getElementById('si-practice').scrollIntoView({behavior:'smooth'})">Практика</button>
+  </div></div>
+  <div class="panel" id="si-intro"><div class="eyebrow" style="color:var(--primary)">ТЕМА 09</div><h2 style="margin:8px 0">Как работает поиск информации?</h2><p>Поисковая система помогает находить документы и страницы в интернете по словам и выражениям, которые пользователь вводит в поисковую строку.</p><p>Чем точнее запрос, тем выше вероятность получить подходящие результаты.</p></div>
+  <div class="panel" style="margin-top:16px" id="si-operators"><h2>1. Логические операторы</h2><div class="topic-result"><strong>И (AND)</strong><span>В результате должны присутствовать оба слова</span></div><div class="topic-result"><strong>ИЛИ (OR)</strong><span>Достаточно одного из указанных слов</span></div><div class="topic-result"><strong>НЕ (NOT)</strong><span>Исключает документы с указанным словом</span></div><p>Примеры: <code>информатика И ОГЭ</code> — поиск страниц с обоими словами; <code>робот И НЕ игра</code> — страницы со словом «робот», но без слова «игра».</p></div>
+  <div class="panel" style="margin-top:16px" id="si-queries"><h2>2. Как составлять запросы</h2><ul><li>Используй ключевые слова, точно отражающие тему.</li><li>Добавляй уточняющие слова, если результатов слишком много.</li><li>Используй логические операторы, чтобы объединять или исключать условия.</li><li>Внимательно читай условие: нужно найти страницы со всеми словами или хотя бы с одним?</li></ul><div class="code">информатика И ОГЭ
+
+робот ИЛИ конструктор
+
+робот И НЕ игра</div></div>
+  <div class="panel" style="margin-top:16px" id="si-errors"><h2>3. Типичные ошибки</h2><ul><li>Путают значения операторов И и ИЛИ.</li><li>Забывают, что НЕ исключает слово из результата.</li><li>Не анализируют формулировку условия поиска.</li><li>Составляют слишком общий запрос.</li></ul></div>
+  <div class="panel" style="margin-top:16px" id="si-practice"><h2>Проверь себя</h2><p>Какой запрос найдёт страницы со словом «информатика», но исключит страницы со словом «игра»?</p><div class="topics"><button class="secondary mini-theory-answer" data-correct="false">информатика И игра</button><button class="secondary mini-theory-answer" data-correct="false">информатика ИЛИ игра</button><button class="secondary mini-theory-answer" data-correct="true">информатика И НЕ игра</button><button class="secondary mini-theory-answer" data-correct="false">НЕ информатика И игра</button></div><div id="si-feedback" style="margin-top:12px"></div></div>
+</section>
+
+<section id="practice" class="view hidden">
+  <div class="section-head"><div><h2>Практика и банк заданий</h2><div class="sub">Тренируйся по темам и закрепляй сложные вопросы</div></div><button class="ghost" onclick="show('home')">На главную</button></div>
+  <div class="hero"><div class="eyebrow">ТВОЯ САМОСТОЯТЕЛЬНАЯ ТРЕНИРОВКА</div><h1 style="font-size:30px">Практика без ограничений</h1><p>Выбирай тему, уровень сложности или повторяй задания, в которых раньше ошибался. После каждого ответа ты увидишь правильное решение.</p></div>
+  <div class="progress-cards">
+    <div class="stat"><div class="label">Всего решено</div><div class="progress-number" id="practiceTotalStat">0</div></div>
+    <div class="stat"><div class="label">Правильных ответов</div><div class="progress-number" id="practiceCorrectStat">0%</div></div>
+    <div class="stat"><div class="label">В работе над ошибками</div><div class="progress-number" id="practiceMistakesStat">0</div></div>
+  </div>
+  <div class="panel">
+    <h2>Найти задание</h2><p class="sub">Отфильтруй банк или запусти подборку для тренировки</p>
+    <div class="filter-row"><input id="bankSearch" type="search" placeholder="Поиск по тексту задания..."><select id="bankTopic"><option value="all">Все темы</option></select><select id="bankLevel"><option value="all">Любой уровень</option><option value="1">Базовый</option><option value="2">Средний</option><option value="3">Продвинутый</option></select></div>
+    <div class="bank-actions"><button class="primary" id="startFilteredPractice">Начать тренировку из фильтра →</button><button class="secondary" id="startMistakesPractice">Работа над ошибками</button></div>
+    <div class="sub" id="bankCount" style="margin-top:14px"></div><div id="practiceBankList" class="bank-list"></div><button class="secondary hidden" id="showMoreBank" style="margin-top:14px">Показать ещё</button>
+  </div>
+  <div class="practice-session hidden" id="practiceSession">
+    <div class="progress-top"><span id="practiceRunCount"></span><span id="practiceRunScore"></span></div><div class="progress"><span id="practiceRunProgress"></span></div>
+    <div class="q-meta"><span class="tag" id="practiceRunTopic"></span><span class="tag" id="practiceRunLevel"></span></div>
+    <div class="question" id="practiceRunQuestion"></div><div class="q-body" id="practiceRunBody"></div><div id="practiceRunCode"></div>
+    <div id="practiceRunAnswers" class="practice-options"></div><input class="practice-input hidden" id="practiceRunInput" placeholder="Введи ответ" autocomplete="off" style="margin-top:12px">
+    <div id="practiceRunFeedback"></div><div class="bank-actions" style="margin-top:14px"><button class="primary" id="practiceCheckBtn">Проверить ответ</button><button class="secondary hidden" id="practiceNextBtn">Следующее задание →</button><button class="ghost" id="practiceExitBtn">Завершить тренировку</button></div>
+  </div>
+</section>
+<section id="progress" class="view hidden">
+  <div class="section-head"><div><h2>Мой прогресс</h2><div class="sub">Результаты диагностик и самостоятельных тренировок</div></div><button class="ghost" onclick="show('home')">На главную</button></div>
+  <div class="progress-cards"><div class="stat"><div class="label">Диагностик пройдено</div><div class="progress-number" id="progressTestsCount">0</div></div><div class="stat"><div class="label">Последний результат</div><div class="progress-number" id="progressLastScore">—</div></div><div class="stat"><div class="label">Заданий в тренировках</div><div class="progress-number" id="progressPracticeCount">0</div></div></div>
+  <div class="panel"><h2>Результаты по темам</h2><p class="sub">Показатели последней сохранённой диагностики</p><div id="progressTopics" style="margin-top:16px"><div class="empty-state">Войди в аккаунт и пройди диагностику, чтобы увидеть статистику по темам.</div></div></div>
+  <div class="panel" style="margin-top:16px"><h2>История диагностик</h2><div id="progressHistory" style="margin-top:12px"><div class="empty-state">История появится после прохождения диагностики и входа в аккаунт.</div></div></div>
+  <div class="panel" style="margin-top:16px"><h2>Твоя практика</h2><p id="progressPracticeSummary" class="sub">Пока нет данных о тренировках.</p><button class="secondary" onclick="show('practice')">Перейти к практике →</button></div>
+</section>
+<section id="help" class="view hidden">
+  <div class="section-head"><div><h2>Помощь и инструкция</h2><div class="sub">Как пользоваться платформой «ИнфоТрек»</div></div><button class="ghost" onclick="show('home')">На главную</button></div>
+  <div class="hero" style="margin-bottom:18px"><div class="eyebrow">НАЧНИ С ЭТОГО</div><h1 style="font-size:30px">Твой маршрут подготовки</h1><p>Платформа помогает определить уровень знаний, найти сложные темы и систематически тренироваться перед ОГЭ по информатике.</p></div>
+  <div class="help-list">
+    <article class="help-item"><h3>1. Пройди диагностику</h3><p>На главной странице нажми «Начать диагностику». Ответь на пять стартовых вопросов. По результатам система подберёт дополнительную серию заданий с учётом твоих ответов.</p></article>
+    <article class="help-item"><h3>2. Изучи результаты</h3><p>На странице результатов посмотри общий балл, график и статистику по темам. Система выделит темы, в которых были допущены ошибки.</p></article>
+    <article class="help-item"><h3>3. Повтори теорию</h3><p>Открой раздел «Теория», выбери нужную тему, изучи объяснения и примеры, затем выполни мини-практику в конце материала.</p></article>
+    <article class="help-item"><h3>4. Тренируйся в банке заданий</h3><p>В разделе «Практика» можно искать задания по теме и уровню сложности, запускать тематическую тренировку или решать вопросы из списка ошибок.</p></article>
+    <article class="help-item"><h3>5. Отслеживай прогресс</h3><p>Создай аккаунт или войди в существующий, чтобы сохранять результаты диагностик в истории. Результаты самостоятельных тренировок сохраняются в браузере на этом устройстве.</p></article>
+    <article class="help-item"><h3>Важно</h3><p>ИнфоТрек — учебный тренажёр для подготовки. Его результаты помогают оценить текущие знания, но не являются официальной оценкой ОГЭ.</p></article>
+  </div>
+</section>
+
+<section id="quiz" class="view hidden">
+  <div class="section-head"><div><h2 id="quizTitle">Диагностика</h2><div class="sub" id="quizSub">Ответь на вопросы, чтобы определить уровень</div></div><button class="ghost" id="quitBtn">На главную</button></div>
+  <div class="panel">
+    <div class="progress-top"><span id="progressLabel">Задание 1 из 3</span><span id="levelLabel">Диагностика</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="q-meta"><span class="tag" id="topicTag"></span><span class="tag" id="difficultyTag"></span></div>
+    <div class="question" id="questionText"></div>
+    <div class="q-body" id="questionBody"></div>
+    <div id="answerArea"></div>
+    <div id="feedbackArea"></div>
+    <div class="answer-row"><button class="primary" id="checkBtn">Проверить ответ</button><button class="secondary hidden" id="nextBtn">Следующее задание →</button></div>
+  </div>
+</section>
+<section id="numberSystems" class="view hidden">
+  <div class="section-head">
+    <div>
+      <h2>Системы счисления</h2>
+      <div class="sub">Теоретический материал · ОГЭ по информатике</div>
+    </div>
+    <button class="ghost" id="numberSystemsBack">← К теории</button>
+  </div>
+  <div class="panel" style="margin-bottom:16px">
+  <h2>Содержание</h2>
+  <div class="topics">
+    <button class="secondary" onclick="document.getElementById('ns-intro').scrollIntoView({behavior:'smooth'})">Введение</button>
+    <button class="secondary" onclick="document.getElementById('ns-types').scrollIntoView({behavior:'smooth'})">Виды систем</button>
+    <button class="secondary" onclick="document.getElementById('ns-to-decimal').scrollIntoView({behavior:'smooth'})">Перевод в десятичную</button>
+    <button class="secondary" onclick="document.getElementById('ns-to-binary').scrollIntoView({behavior:'smooth'})">Перевод в двоичную</button>
+    <button class="secondary" onclick="document.getElementById('ns-errors').scrollIntoView({behavior:'smooth'})">Типичные ошибки</button>
+    <button class="secondary" onclick="document.getElementById('numberPractice').scrollIntoView({behavior:'smooth'})">Практика</button>
+  </div>
+</div>
+  <div class="panel" id="ns-intro">
+    <div class="eyebrow" style="color:var(--primary)">ТЕМА 01</div>
+    <h1 style="font-size:30px;margin:10px 0">Что такое система счисления?</h1>
+    <p>Система счисления — это способ записи чисел с помощью определённого набора символов и правил их использования.</p>
+  </div>
+  <div class="panel" style="margin-top:16px" id="ns-types">
+    <h2>1. Виды систем счисления</h2>
+    <p>В информатике чаще всего используются позиционные системы счисления. Значение цифры в них зависит от её положения в записи числа.</p>
+    <div class="topic-result"><strong>Двоичная (2)</strong><span>0, 1</span></div>
+    <div class="topic-result"><strong>Восьмеричная (8)</strong><span>0–7</span></div>
+    <div class="topic-result"><strong>Десятичная (10)</strong><span>0–9</span></div>
+    <div class="topic-result"><strong>Шестнадцатеричная (16)</strong><span>0–9, A–F</span></div>
+  </div>
+  <div class="panel" style="margin-top:16px" id="ns-to-decimal">
+    <h2>2. Как перевести число в десятичную систему?</h2>
+    <p>Каждая цифра умножается на основание системы счисления в степени, соответствующей её позиции. Нумерация разрядов начинается с нуля справа.</p>
+    <div class="code">1011₂ = 1 · 2³ + 0 · 2² + 1 · 2¹ + 1 · 2⁰
+= 8 + 0 + 2 + 1
+= 11₁₀</div>
+    <p class="sub">Ответ: 1011₂ = 11₁₀.</p>
+  </div>
+  <div class="panel" style="margin-top:16px" id="ns-to-binary">
+    <h2>3. Как перевести десятичное число в двоичное?</h2>
+    <p>Нужно последовательно делить число на 2 и записывать остатки. Затем прочитать остатки снизу вверх.</p>
+    <div class="code">13 : 2 = 6, остаток 1
+6 : 2 = 3, остаток 0
+3 : 2 = 1, остаток 1
+1 : 2 = 0, остаток 1
+Читаем снизу вверх: 1101₂</div>
+    <p class="sub">Ответ: 13₁₀ = 1101₂.</p>
+  </div>
+  <div class="panel" style="margin-top:16px" id="ns-errors">
+    <h2>4. Типичные ошибки</h2>
+    <ul>
+      <li>Неправильное определение основания системы счисления.</li>
+      <li>Начало нумерации разрядов с единицы вместо нуля.</li>
+      <li>Чтение остатков сверху вниз при переводе делением.</li>
+      <li>Использование цифр, которых нет в выбранной системе.</li>
+    </ul>
+  </div>
+  <div class="panel" style="margin-top:16px" id="numberPractice">
+    <div class="eyebrow" style="color:var(--primary)">ПРОВЕРЬ СЕБЯ</div>
+    <h2>Практика: системы счисления</h2>
+    <div class="progress-top">
+      <span id="numberQuestionCount">Задание 1 из 5</span>
+      <span id="numberScore">Баллы: 0</span>
+    </div>
+    <div class="progress"><span id="numberProgressBar" style="width:20%"></span></div>
+    <h3 id="numberQuestion" style="margin-top:20px"></h3>
+    <div id="numberAnswers" class="answer-row" style="flex-wrap:wrap"></div>
+    <div id="numberPracticeFeedback" style="margin-top:14px"></div>
+    <button class="primary hidden" id="numberNextBtn" style="margin-top:16px">Следующее задание →</button>
+    <div id="numberPracticeResult" class="hidden" style="margin-top:18px"></div>
+  </div>
+</section>
+<section id="results" class="view hidden">
+  <div class="section-head"><div><h2>Твой результат</h2><div class="sub">Разбор ответов и рекомендации</div></div><button class="ghost" id="homeBtn">На главную</button></div>
+  <div class="results-grid">
+    <div class="panel"><div class="sub">Правильных ответов</div><div class="big-score" id="scoreNum">0/5</div><div id="resultMessage"></div></div>
+    <div class="panel"><h2 style="font-size:17px">График результатов</h2><div class="sub">Каждая точка — одно задание</div><div class="chart-wrap"><canvas id="resultChart" width="520" height="260"></canvas></div></div>
+  </div>
+  <div class="results-grid" style="margin-top:16px">
+    <div class="panel"><h2 style="font-size:17px">По учебным темам</h2><div class="sub">Где уже получается и что повторить</div><div id="topicResults"></div></div>
+    <div class="panel"><h2 style="font-size:17px">Твоя следующая цель</h2><div id="recommendation" style="margin-top:10px"></div><button class="secondary" id="resultsMistakesBtn" style="margin-top:14px">Повторить ошибки</button><button class="primary" id="againBtn" style="margin-top:10px">Пройти ещё раз</button></div>
+  </div>
+  <div class="section-head"><div><h2>Разбор каждого задания</h2><div class="sub">Правильный ответ и пошаговое объяснение</div></div></div>
+  <div id="reviewList"></div>
+</section>
+<section id="auth" class="view hidden">
+  <div class="section-head auth-head"><div><h2>Личный кабинет</h2><div class="sub">Сохраняй прогресс и возвращайся к сложным темам</div></div><button class="ghost" id="authHomeBtn">На главную</button></div>
+  <div class="auth-grid">
+    <div class="hero"><h1 style="font-size:32px">Твой прогресс — всегда под рукой</h1><p>Твои результаты диагностики и тренировок сохраняются в аккаунте. Ты можешь возвращаться к предыдущим попыткам и отслеживать свой прогресс.</p></div>
+    <div class="panel auth-panel">
+      <div class="q-meta"><button class="secondary" id="loginTab">Вход</button><button class="ghost" id="registerTab">Регистрация</button></div>
+      <form id="authForm" style="margin-top:18px">
+        <label for="email">Электронная почта</label><input id="email" type="email" placeholder="name@example.com" required>
+        <label for="password">Пароль</label><input id="password" type="password" minlength="6" placeholder="Не менее 6 символов" required>
+        <button class="primary" type="submit" id="authSubmit" style="width:100%">Войти</button>
+      </form>
+      <p class="small" id="authHint">Войди в аккаунт или зарегистрируйся, чтобы сохранять результаты и просматривать историю прохождений.</p>
+      <button class="ghost hidden" id="logoutBtn" style="width:100%;margin-top:10px">Выйти</button>
+    <div id="historyPanel" style="margin-top:24px">
+  <h2 style="font-size:20px">История прохождений</h2>
+  <p class="sub">Твои предыдущие результаты</p>
+  <div id="historyList">
+    <p class="sub">Здесь пока нет результатов.</p>
+  </div>
+</div>
+   </div>
+  </div>
+</section>
+<footer>
+  <p>ИнфоТрек · образовательный проект для подготовки к ОГЭ по информатике</p>
+  <p>Контакт: trackinfos.questions@yandex.ru</p>
+  <p class="small">Результаты прохождений сохраняются в базе данных и доступны владельцу соответствующего аккаунта.</p>
+</footer>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $ = id => document.getElementById(id);
+const SUPABASE_URL = "https://mnaekkutujypixdvriat.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QpvQx78a9OOsHjAe2H7m7A_pbFSBVkz";
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+const questions = [
+ {id:"d1",topic:"Информация и кодирование",level:1,kind:"choice",q:"Сколько бит содержится в одном байте?",body:"Выбери один ответ.",opts:["2 бита","8 бит","10 бит","1024 бита"],a:"8 бит",why:"1 байт = 8 бит. Это базовое соотношение единиц измерения информации."},
+ {id:"d2",topic:"Системы счисления",level:1,kind:"text",q:"Переведи число 13 из десятичной системы в двоичную.",body:"Введи двоичную запись числа без пробелов.",a:["1101"],why:"13 = 8 + 4 + 1 = 2³ + 2² + 2⁰. Поэтому двоичная запись — 1101."},
+ {id:"d3",topic:"Алгоритмы",level:1,kind:"choice",q:"Что выведет программа?",body:"",code:"x = 4\\ny = 3\\nprint(x + y * 2)",opts:["14","10","11","7"],a:"10",why:"Сначала выполняется умножение: 3 × 2 = 6. Затем сложение: 4 + 6 = 10."},
+ {id:"a1",topic:"Алгоритмы",level:1,kind:"choice",q:"Какое значение выведет программа?",body:"",code:"s = 0\\nfor i in range(1, 4):\\n    s += i\\nprint(s)",opts:["3","6","7","10"],a:"6",why:"range(1, 4) даёт 1, 2, 3. Переменная s последовательно становится 1, 3, 6. Ответ: 6."},
+ {id:"a2",topic:"Системы счисления",level:2,kind:"text",q:"Какое десятичное число записано в двоичной системе как 10110?",body:"Введи число.",a:["22"],why:"10110₂ = 1×2⁴ + 0×2³ + 1×2² + 1×2¹ + 0×2⁰ = 16 + 4 + 2 = 22."},
+ {id:"a3",topic:"Логика",level:2,kind:"choice",q:"При каких значениях A выражение A ИЛИ B ложно?",body:"",opts:["Когда A и B оба ложны","Когда A истинно, B ложно","Когда A ложно, B истинно","Когда оба истинны"],a:"Когда A и B оба ложны",why:"Операция ИЛИ истинна, если хотя бы один операнд истинен. Ложной она будет только тогда, когда оба операнда ложны."},
+ {id:"b1",topic:"Алгоритмы",level:2,kind:"text",q:"Что выведет программа?",body:"Вычисли итоговое значение переменной s.",code:"s = 1\\nfor i in range(1, 5):\\n    s = s * 2\\nprint(s)",a:["16"],why:"Цикл выполняется для i = 1, 2, 3, 4 — четыре раза. Начальное значение 1 каждый раз умножается на 2: 1 → 2 → 4 → 8 → 16."},
+ {id:"b2",topic:"Информация и кодирование",level:3,kind:"text",q:"Алфавит содержит 32 символа. Сколько бит нужно для кодирования одного символа при равномерном двоичном кодировании?",body:"Введи количество бит.",a:["5"],why:"Количество бит на символ i = log₂N. Так как 2⁵ = 32, для кодирования одного символа нужно 5 бит."},
+ {id:"b3",topic:"Логика",level:3,kind:"choice",q:"Какое выражение эквивалентно НЕ (A И B)?",body:"Используй законы логики.",opts:["НЕ A И НЕ B","НЕ A ИЛИ НЕ B","A ИЛИ B","НЕ A И B"],a:"НЕ A ИЛИ НЕ B",why:"По закону де Моргана отрицание конъюнкции равно дизъюнкции отрицаний: НЕ(A И B) = НЕ A ИЛИ НЕ B."},
+ {id:"c1",topic:"Алгоритмы",level:3,kind:"text",q:"Определи значение переменной s после выполнения программы.",body:"Внимательно проследи за изменением переменных.",code:"s = 0\\nfor i in range(1, 4):\\n    for j in range(1, 3):\\n        s += i * j\\nprint(s)",a:["18"],why:"Для i=1 прибавляем 1×1 + 1×2 = 3. Для i=2 — 2×1 + 2×2 = 6. Для i=3 — 3×1 + 3×2 = 9. Всего 3 + 6 + 9 = 18."},
+ {id:"c2",topic:"Системы счисления",level:3,kind:"text",q:"Сколько единиц в двоичной записи десятичного числа 45?",body:"Введи только число.",a:["4"],why:"45 = 32 + 8 + 4 + 1, значит 45₁₀ = 101101₂. В записи четыре единицы."},
+ {id:"c3",topic:"Логика",level:3,kind:"text",q:"Сколько существует двоичных наборов (A, B, C), при которых выражение A И НЕ B истинно? Значение C может быть любым.",body:"Введи количество наборов.",a:["2"],why:"Выражение истинно, когда A=1 и B=0. Переменная C не влияет на выражение и может быть 0 или 1. Поэтому есть 2 набора."},
+ {id:"n001",topic:"Информация и кодирование",level:1,kind:"text",q:"Сколько бит содержится в 3 байтах?",body:"Введи только число.",a:["24"],why:"1 байт = 8 бит. 3 × 8 = 24 бита."},
+ {id:"n002",topic:"Информация и кодирование",level:1,kind:"text",q:"Алфавит содержит 16 символов. Сколько бит требуется для кодирования одного символа равномерным двоичным кодом?",body:"Введи количество бит.",a:["4"],why:"2⁴ = 16, поэтому для кодирования одного символа требуется 4 бита."},
+ {id:"n003",topic:"Системы счисления",level:1,kind:"text",q:"Переведи двоичное число 110 в десятичную систему счисления.",body:"Введи число.",a:["6"],why:"110₂ = 1 × 2² + 1 × 2¹ + 0 × 2⁰ = 4 + 2 = 6."},
+ {id:"n004",topic:"Системы счисления",level:1,kind:"text",q:"Переведи десятичное число 25 в двоичную систему счисления.",body:"Введи двоичную запись без пробелов.",a:["11001"],why:"25 = 16 + 8 + 1 = 2⁴ + 2³ + 2⁰. Ответ: 11001."},
+ {id:"n005",topic:"Логика",level:1,kind:"choice",q:"При каких значениях A и B выражение A И НЕ B истинно?",body:"",opts:["A = 1, B = 0","A = 0, B = 1","A = 0, B = 0","A = 1, B = 1"],a:"A = 1, B = 0",why:"Операция И требует истинности обоих условий. A должно быть истинным, а B — ложным."},
+ {id:"n006",topic:"Алгоритмы",level:1,kind:"choice",q:"Что выведет программа?",body:"",code:"x = 7\nif x > 5:\n    print('Да')\nelse:\n    print('Нет')",opts:["Да","Нет","7","Ошибка"],a:"Да",why:"Значение 7 больше 5, поэтому выполняется первая ветвь условия."},
+ {id:"n007",topic:"Компьютерные сети",level:1,kind:"choice",q:"Какой из вариантов является записью IPv4-адреса?",body:"",opts:["192.168.1.10","www.site.ru","user@mail.ru","index.html"],a:"192.168.1.10",why:"IPv4-адрес состоит из четырёх чисел от 0 до 255, разделённых точками."},
+ {id:"n008",topic:"Файлы и форматы",level:1,kind:"choice",q:"Какое расширение обычно используется для файлов электронных таблиц Microsoft Excel?",body:"",opts:[".mp3",".xlsx",".jpg",".txt"],a:".xlsx",why:"Формат .xlsx используется для электронных таблиц Microsoft Excel."},
+ {id:"n009",topic:"Электронные таблицы",level:1,kind:"text",q:"В ячейке A1 записано число 8, а в B1 — число 5. Какой результат даст формула =A1+B1?",body:"Введи число.",a:["13"],why:"Формула складывает значения двух ячеек: 8 + 5 = 13."},
+ {id:"n010",topic:"Информация и кодирование",level:2,kind:"text",q:"Текст состоит из 20 символов. Каждый символ кодируется 8 битами. Каков информационный объём текста в байтах?",body:"Введи число.",a:["20"],why:"20 × 8 = 160 бит. 160 / 8 = 20 байт."},
+ {id:"n011",topic:"Информация и кодирование",level:2,kind:"text",q:"Сколько различных двоичных последовательностей длиной 5 бит можно составить?",body:"Введи число.",a:["32"],why:"Для каждого из пяти разрядов есть два варианта: 0 или 1. Всего 2⁵ = 32 последовательности."},
+ {id:"n012",topic:"Системы счисления",level:2,kind:"text",q:"Переведи шестнадцатеричное число 2F в десятичную систему счисления.",body:"Введи число.",a:["47"],why:"2F₁₆ = 2 × 16 + 15 = 32 + 15 = 47."},
+ {id:"n013",topic:"Логика",level:2,kind:"choice",q:"При каких значениях A и B выражение A ИЛИ НЕ B ложно?",body:"",opts:["A = 0, B = 1","A = 1, B = 0","A = 0, B = 0","A = 1, B = 1"],a:"A = 0, B = 1",why:"Операция ИЛИ ложна, только когда оба её операнда ложны. Поэтому A = 0 и НЕ B = 0, то есть B = 1."},
+ {id:"n014",topic:"Алгоритмы",level:2,kind:"text",q:"Что выведет программа?",body:"Вычисли итоговое значение переменной s.",code:"s = 0\nfor i in range(1, 4):\n    s += 2 * i\nprint(s)",a:["12"],why:"Цикл перебирает 1, 2 и 3. Сумма равна 2 + 4 + 6 = 12."},
+ {id:"n015",topic:"Информационные модели",level:2,kind:"text",q:"В графе есть рёбра: A–B длиной 3, A–C длиной 5, B–C длиной 1, C–D длиной 2 и B–D длиной 6. Найди длину кратчайшего пути из A в D.",body:"Введи число.",a:["6"],why:"Путь A–B–C–D имеет длину 3 + 1 + 2 = 6. Другие варианты длиннее."},
+ {id:"n016",topic:"Электронные таблицы",level:2,kind:"text",q:"В ячейках A1, A2 и A3 записаны числа 4, 6 и 8. Какое значение вернёт формула =СРЗНАЧ(A1:A3)?",body:"Введи число.",a:["6"],why:"Среднее арифметическое: (4 + 6 + 8) / 3 = 6."},
+ {id:"n017",topic:"Поиск информации",level:2,kind:"choice",q:"Какой запрос позволит найти страницы, содержащие одновременно слова «информатика» и «ОГЭ»?",body:"",opts:["информатика ИЛИ ОГЭ","информатика И ОГЭ","НЕ информатика ОГЭ","информатика"],a:"информатика И ОГЭ",why:"Логическая операция И требует наличия обоих слов в найденных документах."},
+ {id:"n018",topic:"Файлы и форматы",level:2,kind:"choice",q:"В какой папке находится файл по пути D:\\Учёба\\Информатика\\задание.docx?",body:"",opts:["D:\\","Учёба","Информатика","задание.docx"],a:"Информатика",why:"Последняя папка перед именем файла — «Информатика»."},
+ {id:"n019",topic:"Информация и кодирование",level:3,kind:"text",q:"Текст содержит 120 символов. Каждый символ кодируется 16 битами. Сколько байтов занимает текст?",body:"Введи число.",a:["240"],why:"120 × 16 = 1920 бит. 1920 / 8 = 240 байт."},
+ {id:"n020",topic:"Информация и кодирование",level:3,kind:"text",q:"Сообщение состоит из 40 символов алфавита мощностью 64 символа. Для кодирования используется равномерный двоичный код. Найди информационный объём сообщения в байтах.",body:"Введи число.",a:["30"],why:"Для одного символа нужно 6 бит, так как 2⁶ = 64. 40 × 6 = 240 бит. 240 / 8 = 30 байт."},
+ {id:"n021",topic:"Системы счисления",level:3,kind:"text",q:"Вычисли сумму двоичных чисел 1011 и 1101. Ответ запиши в двоичной системе.",body:"Введи результат без пробелов.",a:["11000"],why:"1011₂ = 11, 1101₂ = 13. Сумма равна 24, а 24 в двоичной системе — 11000."},
+ {id:"n022",topic:"Логика",level:3,kind:"text",q:"Сколько существует наборов значений A, B, C и D, при которых выражение A И (B ИЛИ C) истинно? Переменная D может принимать любое значение.",body:"Введи количество наборов.",a:["6"],why:"A обязательно равно 1. Для B и C подходят три пары: (0,1), (1,0), (1,1). D принимает два значения. 3 × 2 = 6."},
+ {id:"n023",topic:"Алгоритмы",level:3,kind:"text",q:"Что выведет программа?",body:"Проследи за изменением переменной x.",code:"x = 3\nwhile x < 20:\n    x = x * 2\nprint(x)",a:["24"],why:"Значения x: 3 → 6 → 12 → 24. При x = 24 условие x < 20 становится ложным, цикл завершается."},
+ {id:"n024",topic:"Алгоритмы",level:3,kind:"text",q:"Что выведет программа?",body:"Вычисли значение переменной s.",code:"s = 0\nfor i in range(1, 4):\n    for j in range(1, 4):\n        if i != j:\n            s += 1\nprint(s)",a:["6"],why:"Всего 3 × 3 = 9 пар значений. Три пары имеют одинаковые i и j. Остаётся 9 − 3 = 6."},
+ {id:"n025",topic:"Информационные модели",level:3,kind:"text",q:"В ориентированном графе заданы дуги A→B, A→C, B→D, C→D, D→E и B→E. Сколько существует различных путей из A в E?",body:"Введи число.",a:["3"],why:"Пути: A→B→E, A→B→D→E и A→C→D→E. Всего три пути."},
+ {id:"n026",topic:"Электронные таблицы",level:3,kind:"text",q:"В ячейке A1 записано число 5, в B2 — число 7, в B3 — число 9. В C2 записана формула =$A$1+B2. Какое значение получится в C3 после копирования формулы из C2 в C3?",body:"Введи число.",a:["14"],why:"Абсолютная ссылка $A$1 не меняется, а относительная B2 превращается в B3. Получаем 5 + 9 = 14."},
+ {id:"n027",topic:"Информация и кодирование",level:1,kind:"text",q:"Сколько байтов содержится в 2 килобайтах? Считай, что 1 Кбайт = 1024 байта.",body:"Введи число.",a:["2048"],why:"2 × 1024 = 2048 байт."},
+ {id:"n028",topic:"Системы счисления",level:1,kind:"text",q:"Переведи двоичное число 1001 в десятичную систему счисления.",body:"Введи число.",a:["9"],why:"1001₂ = 1 × 8 + 0 × 4 + 0 × 2 + 1 × 1 = 9."},
+ {id:"n029",topic:"Системы счисления",level:1,kind:"text",q:"Переведи десятичное число 13 в двоичную систему счисления.",body:"Введи двоичную запись без пробелов.",a:["1101"],why:"13 = 8 + 4 + 1, поэтому двоичная запись — 1101."},
+ {id:"n030",topic:"Логика",level:1,kind:"choice",q:"При каком значении A выражение НЕ A истинно?",body:"",opts:["A = 0","A = 1","При любом A","Ни при каком A"],a:"A = 0",why:"Отрицание меняет значение на противоположное: если A = 0, то НЕ A = 1."},
+ {id:"n031",topic:"Алгоритмы",level:1,kind:"choice",q:"Что выведет программа?",body:"",code:"x = 4\nprint(x + 3)",opts:["4","7","12","Ошибка"],a:"7",why:"В переменной x хранится 4. К ней прибавляется 3, поэтому выводится 7."},
+ {id:"n032",topic:"Файлы и форматы",level:1,kind:"choice",q:"Как называется расширение файла в имени report.pdf?",body:"",opts:["report",".pdf","pdf.","report.pdf"],a:".pdf",why:"Расширение файла — часть имени после последней точки. Здесь это .pdf."},
+ {id:"n033",topic:"Компьютерные сети",level:1,kind:"choice",q:"Какой протокол обычно используется для передачи веб-страниц?",body:"",opts:["HTTP","FTP","SMTP","POP3"],a:"HTTP",why:"HTTP — протокол передачи данных, используемый при загрузке веб-страниц."},
+ {id:"n034",topic:"Электронные таблицы",level:1,kind:"text",q:"В ячейках A1, A2 и A3 записаны числа 3, 7 и 2. Какое значение вернёт формула =МАКС(A1:A3)?",body:"Введи число.",a:["7"],why:"Функция МАКС возвращает наибольшее значение диапазона. Среди чисел 3, 7 и 2 это 7."},
+ {id:"n035",topic:"Информационные модели",level:1,kind:"choice",q:"Что обозначает вершина в графе?",body:"",opts:["Объект или пункт","Только расстояние","Направление движения","Вес ребра"],a:"Объект или пункт",why:"Вершины графа представляют объекты, а рёбра или дуги показывают связи между ними."},
+ {id:"n036",topic:"Информация и кодирование",level:2,kind:"text",q:"Файл имеет размер 3 Мбайта. Сколько это килобайт, если 1 Мбайт = 1024 Кбайта?",body:"Введи число.",a:["3072"],why:"3 × 1024 = 3072 Кбайта."},
+ {id:"n037",topic:"Системы счисления",level:2,kind:"text",q:"Переведи восьмеричное число 17 в десятичную систему счисления.",body:"Введи число.",a:["15"],why:"17₈ = 1 × 8 + 7 = 15."},
+ {id:"n038",topic:"Системы счисления",level:2,kind:"text",q:"Переведи двоичное число 10110 в десятичную систему счисления.",body:"Введи число.",a:["22"],why:"10110₂ = 16 + 4 + 2 = 22."},
+ {id:"n039",topic:"Логика",level:2,kind:"text",q:"Сколько наборов значений A, B и C делают выражение A И (B ИЛИ C) истинным?",body:"Введи количество наборов.",a:["3"],why:"A обязательно равно 1. Для B и C подходят пары (0,1), (1,0) и (1,1). Всего 3 набора."},
+ {id:"n040",topic:"Алгоритмы",level:2,kind:"text",q:"Что выведет программа?",body:"Вычисли значение переменной s.",code:"s = 0\nfor i in range(2, 6):\n    s += i\nprint(s)",a:["14"],why:"Цикл перебирает числа 2, 3, 4 и 5. Их сумма равна 14."},
+ {id:"n041",topic:"Электронные таблицы",level:2,kind:"text",q:"В ячейках A1, A2, A3 и A4 записаны числа 3, 5, 2 и 4. Какое значение вернёт формула =СУММ(A1:A4)?",body:"Введи число.",a:["14"],why:"Функция СУММ складывает все значения диапазона: 3 + 5 + 2 + 4 = 14."},
+ {id:"n042",topic:"Информационные модели",level:2,kind:"text",q:"В неориентированном графе есть рёбра A–B, A–C, B–D, C–D и D–E. Сколько рёбер нужно пройти по кратчайшему пути из A в E?",body:"Введи число.",a:["3"],why:"Кратчайшие пути A–B–D–E и A–C–D–E содержат по три ребра."},
+ {id:"n043",topic:"Поиск информации",level:2,kind:"choice",q:"Какой логический оператор позволяет исключить из результатов поиска страницы, содержащие определённое слово?",body:"",opts:["И","ИЛИ","НЕ","СУММ"],a:"НЕ",why:"Оператор НЕ исключает документы, содержащие указанное после него слово или условие."},
+ {id:"n044",topic:"Информация и кодирование",level:2,kind:"text",q:"Алфавит содержит 32 символа. Сколько бит потребуется для кодирования сообщения из 50 символов равномерным двоичным кодом?",body:"Введи число.",a:["250"],why:"Для одного символа требуется 5 бит, так как 2⁵ = 32. Для 50 символов: 50 × 5 = 250 бит."},
+ {id:"n045",topic:"Алгоритмы",level:3,kind:"text",q:"Что выведет программа?",body:"Посчитай количество выполнений внутреннего цикла.",code:"s = 0\nfor i in range(1, 4):\n    for j in range(1, i + 1):\n        s += 1\nprint(s)",a:["6"],why:"При i = 1 внутренний цикл выполняется 1 раз, при i = 2 — 2 раза, при i = 3 — 3 раза. Всего 1 + 2 + 3 = 6."},
+ {id:"n046",topic:"Логика",level:3,kind:"text",q:"Сколько наборов значений A, B и C делают выражение A ИЛИ B ИЛИ C истинным?",body:"Введи количество наборов.",a:["7"],why:"Всего существует 2³ = 8 наборов. Только набор (0,0,0) делает выражение ложным. Поэтому истинных наборов 8 − 1 = 7."},
+ {id:"n047",topic:"Системы счисления",level:3,kind:"text",q:"Переведи шестнадцатеричное число 3A в десятичную систему счисления.",body:"Введи число.",a:["58"],why:"3A₁₆ = 3 × 16 + 10 = 48 + 10 = 58."},
+ {id:"n048",topic:"Информация и кодирование",level:3,kind:"text",q:"Текст состоит из 75 символов. Каждый символ кодируется 8 битами. Сколько байтов занимает текст?",body:"Введи число.",a:["75"],why:"75 × 8 = 600 бит. 600 / 8 = 75 байт."},
+ {id:"n049",topic:"Электронные таблицы",level:3,kind:"text",q:"В ячейке A1 записано число 4, в B2 — число 6, в B3 — число 8. В C2 записана формула =A$1+$B2. Какое значение получится в C3 после копирования формулы из C2 в C3?",body:"Введи число.",a:["12"],why:"Ссылка A$1 сохраняет строку 1, но столбец A остаётся прежним. Ссылка $B2 сохраняет столбец B, а строка меняется на 3. Получаем 4 + 8 = 12."},
+ {id:"n050",topic:"Информационные модели",level:3,kind:"text",q:"В ориентированном графе заданы дуги A→B, A→C, B→C, B→D, C→D и D→E. Сколько различных путей существует из A в E?",body:"Введи число.",a:["3"],why:"Пути: A→B→D→E, A→B→C→D→E и A→C→D→E. Всего три различных пути."},
+ {id:"n051",topic:"Алгоритмы",level:3,kind:"text",q:"Что выведет программа?",body:"Вычисли итоговое значение переменной s.",code:"s = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        s += i * 2\n    else:\n        s += i\nprint(s)",a:["21"],why:"Для нечётных i прибавляются 1, 3 и 5, для чётных — 2 × 2 и 4 × 2. Сумма: 1 + 4 + 3 + 8 + 5 = 21."},
+ {id:"n052",topic:"Информационные модели",level:3,kind:"text",q:"В графе есть рёбра A–B длиной 4, A–C длиной 2, C–B длиной 1, B–D длиной 5 и C–D длиной 8. Найди длину кратчайшего пути из A в D.",body:"Введи число.",a:["8"],why:"Путь A–C–B–D имеет длину 2 + 1 + 5 = 8. Путь A–B–D имеет длину 9, а A–C–D — 10."},
+ {id:"n053",topic:"Информация и кодирование",level:1,kind:"text",q:"Сколько бит содержится в 4 килобайтах? Считай, что 1 Кбайт = 1024 байта, 1 байт = 8 бит.",body:"Введи число.",a:["32768"],why:"4 × 1024 × 8 = 32768 бит."},
+ {id:"n054",topic:"Системы счисления",level:1,kind:"text",q:"Переведи десятичное число 18 в двоичную систему счисления.",body:"Введи двоичную запись без пробелов.",a:["10010"],why:"18 = 16 + 2 = 2⁴ + 2¹. Ответ: 10010."},
+ {id:"n055",topic:"Логика",level:1,kind:"choice",q:"Какое значение примет выражение A И B, если A = 1, а B = 0?",body:"",opts:["0","1","2","Невозможно определить"],a:"0",why:"Операция И истинна только тогда, когда оба операнда равны 1. Здесь B = 0, поэтому результат — 0."},
+ {id:"n056",topic:"Алгоритмы",level:1,kind:"choice",q:"Что выведет программа?",body:"",code:"x = 10\nx = x - 4\nprint(x)",opts:["10","4","6","14"],a:"6",why:"Сначала x равно 10, затем из него вычитается 4. Получаем 6."},
+ {id:"n057",topic:"Компьютерные сети",level:1,kind:"choice",q:"Как называется система, которая преобразует доменные имена сайтов в IP-адреса?",body:"",opts:["DNS","HTTP","HTML","FTP"],a:"DNS",why:"DNS сопоставляет доменные имена, например example.com, с IP-адресами серверов."},
+ {id:"n058",topic:"Файлы и форматы",level:1,kind:"choice",q:"Какое расширение обычно используется для изображений в формате PNG?",body:"",opts:[".docx",".png",".mp3",".exe"],a:".png",why:"Расширение .png обозначает графический формат PNG."},
+ {id:"n059",topic:"Электронные таблицы",level:1,kind:"text",q:"В ячейках A1, A2 и A3 записаны числа 9, 4 и 6. Какое значение вернёт формула =МИН(A1:A3)?",body:"Введи число.",a:["4"],why:"Функция МИН возвращает наименьшее значение диапазона. Это число 4."},
+ {id:"n060",topic:"Информационные модели",level:1,kind:"text",q:"В неориентированном графе вершина A соединена с вершинами B, C и D. Чему равна степень вершины A?",body:"Введи число.",a:["3"],why:"Степень вершины — количество рёбер, выходящих из неё. У вершины A три ребра."},
+ {id:"n061",topic:"Информация и кодирование",level:1,kind:"choice",q:"Какое из перечисленных устройств предназначено для ввода информации в компьютер?",body:"",opts:["Монитор","Принтер","Клавиатура","Колонки"],a:"Клавиатура",why:"Клавиатура используется для ввода текста и команд в компьютер."},
+ {id:"n062",topic:"Информация и кодирование",level:2,kind:"text",q:"Алфавит содержит 64 символа. Сообщение состоит из 30 символов. Найди его информационный объём в битах при равномерном двоичном кодировании.",body:"Введи число.",a:["180"],why:"Для одного символа требуется 6 бит, так как 2⁶ = 64. 30 × 6 = 180 бит."},
+ {id:"n063",topic:"Системы счисления",level:2,kind:"text",q:"Переведи восьмеричное число 25 в десятичную систему счисления.",body:"Введи число.",a:["21"],why:"25₈ = 2 × 8 + 5 = 21."},
+ {id:"n064",topic:"Системы счисления",level:2,kind:"text",q:"Переведи шестнадцатеричное число 7B в десятичную систему счисления.",body:"Введи число.",a:["123"],why:"7B₁₆ = 7 × 16 + 11 = 112 + 11 = 123."},
+ {id:"n065",topic:"Логика",level:2,kind:"text",q:"Сколько наборов значений A, B и C делают выражение (A И B) ИЛИ НЕ C истинным?",body:"Введи количество наборов.",a:["5"],why:"Если C = 0, выражение истинно при любых A и B — это 4 набора. Если C = 1, нужны A = 1 и B = 1 — ещё 1 набор. Всего 5."},
+ {id:"n066",topic:"Алгоритмы",level:2,kind:"text",q:"Что выведет программа?",body:"Вычисли значение переменной s.",code:"s = 0\nfor i in range(1, 5):\n    s += i * i\nprint(s)",a:["30"],why:"Складываются квадраты чисел от 1 до 4: 1 + 4 + 9 + 16 = 30."},
+ {id:"n067",topic:"Электронные таблицы",level:2,kind:"text",q:"В ячейках A1:A5 записаны числа 2, 7, 8, 3 и 9. Какое значение вернёт формула =СЧЁТЕСЛИ(A1:A5;\">5\")?",body:"Введи число.",a:["3"],why:"Условию больше 5 соответствуют числа 7, 8 и 9. Таких ячеек три."},
+ {id:"n068",topic:"Компьютерные сети",level:2,kind:"choice",q:"Какой протокол используется для отправки электронной почты?",body:"",opts:["SMTP","HTTP","DNS","FTP"],a:"SMTP",why:"SMTP используется для отправки электронных сообщений между почтовыми серверами и от клиента к серверу."},
+ {id:"n069",topic:"Информационные модели",level:2,kind:"text",q:"В графе есть рёбра A–B длиной 2, A–C длиной 6, B–C длиной 1, B–D длиной 5 и C–D длиной 2. Найди длину кратчайшего пути из A в D.",body:"Введи число.",a:["5"],why:"Кратчайший путь A–B–C–D имеет длину 2 + 1 + 2 = 5."},
+ {id:"n070",topic:"Поиск информации",level:2,kind:"choice",q:"Какой запрос найдёт документы, содержащие слово «робот», но не содержащие слово «игра»?",body:"",opts:["робот И игра","робот ИЛИ игра","робот И НЕ игра","НЕ робот И игра"],a:"робот И НЕ игра",why:"Оператор И требует наличия слова «робот», а НЕ исключает документы со словом «игра»."},
+ {id:"n071",topic:"Информация и кодирование",level:3,kind:"text",q:"Сообщение состоит из 48 символов алфавита мощностью 32 символа. Сколько байтов занимает сообщение при равномерном двоичном кодировании?",body:"Введи число.",a:["30"],why:"Для одного символа требуется 5 бит, так как 2⁵ = 32. 48 × 5 = 240 бит. 240 / 8 = 30 байт."},
+ {id:"n072",topic:"Системы счисления",level:3,kind:"text",q:"Вычисли разность двоичных чисел 11010 и 1011. Ответ запиши в двоичной системе.",body:"Введи результат без пробелов.",a:["1111"],why:"11010₂ = 26, 1011₂ = 11. Разность равна 15, а 15 в двоичной системе — 1111."},
+ {id:"n073",topic:"Логика",level:3,kind:"text",q:"Сколько наборов значений A, B, C и D делают выражение (A ИЛИ B) И (C ИЛИ D) истинным?",body:"Введи количество наборов.",a:["9"],why:"Для пары A и B подходят три набора, кроме (0,0). Для пары C и D также подходят три набора. Всего 3 × 3 = 9."},
+ {id:"n074",topic:"Алгоритмы",level:3,kind:"text",q:"Что выведет программа?",body:"Вычисли значение переменной s.",code:"s = 0\nfor i in range(1, 4):\n    for j in range(1, 4):\n        s += i * j\nprint(s)",a:["36"],why:"Сумма равна (1 + 2 + 3) × (1 + 2 + 3) = 6 × 6 = 36."},
+ {id:"n075",topic:"Электронные таблицы",level:3,kind:"text",q:"В ячейке A1 записано число 4, в A2 — число 6, в B2 — число 8, в C2 — число 10. В ячейке C3 записана формула =$A1+B$2. Какое значение получится в D4 после копирования формулы из C3 в D4?",body:"Введи число.",a:["16"],why:"При копировании на одну строку вниз и один столбец вправо ссылка $A1 превращается в $A2, а B$2 — в C$2. Получаем 6 + 10 = 16."},
+ {id:"n076",topic:"Информационные модели",level:3,kind:"text",q:"В ориентированном графе заданы дуги A→B, A→C, B→D, B→E, C→D, D→F и E→F. Сколько различных путей существует из A в F?",body:"Введи число.",a:["3"],why:"Пути: A→B→D→F, A→B→E→F и A→C→D→F. Всего три пути."},
+ {id:"n077",topic:"Информационные модели",level:3,kind:"text",q:"В графе есть рёбра A–B длиной 3, A–C длиной 7, B–C длиной 2, B–D длиной 6, C–D длиной 2 и D–E длиной 4. Найди длину кратчайшего пути из A в E.",body:"Введи число.",a:["11"],why:"Кратчайший путь A–B–C–D–E имеет длину 3 + 2 + 2 + 4 = 11."},
+ {id:"n078",topic:"Алгоритмы",level:3,kind:"text",q:"Что выведет программа?",body:"Проследи за изменением переменной x.",code:"x = 2\ns = 0\nwhile x < 20:\n    s += x\n    x *= 2\nprint(s)",a:["30"],why:"Значения x перед сложением: 2, 4, 8 и 16. Сумма равна 2 + 4 + 8 + 16 = 30."}
+];
+let phase="diagnostic", pool=[], index=0, answers=[], current=null, selected=null, checked=false, authMode="login";
+let user = null;
+const difficulty = n => ["Базовый","Средний","Продвинутый"][Math.max(0,Math.min(2,n-1))];
+const appViewIds = [
+  "home",
+  "quiz",
+  "results",
+  "auth",
+  "theory",
+  "numberSystems",
+  "information",
+  "networks",
+  "spreadsheets",
+  "logic",
+  "algorithms",
+  "filesFormats",
+  "infoModels",
+  "searchInfo",
+  "practice",
+  "progress",
+  "help"
+];
+function show(id, addToHistory = true) {
+  if (!appViewIds.includes(id)) id = "home";
+  const currentView = appViewIds.find(
+    x => !$(x).classList.contains("hidden")
+  ) || "home";
+  if (addToHistory && currentView !== id) {
+    history.pushState({ view: id }, "", `#${id}`);
+  }
+  appViewIds.forEach(x => {
+    $(x).classList.toggle("hidden", x !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+const initialView = location.hash.slice(1);
+const firstView = appViewIds.includes(initialView)
+  ? initialView
+  : "home";
+history.replaceState({ view: firstView }, "", location.href);
+show(firstView, false);
+window.addEventListener("popstate", event => {
+  const id = event.state?.view || "home";
+  show(id, false);
+  if (id === "auth") {
+    updateAuthUI();
+    if (user) loadHistory();
+  }
+});
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600);}
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+function start(){
+ phase="diagnostic";
+ const easy=shuffle(questions.filter(q=>q.level===1)).slice(0,2);
+ const medium=shuffle(questions.filter(q=>q.level===2)).slice(0,2);
+ const hard=shuffle(questions.filter(q=>q.level===3)).slice(0,1);
+ pool=shuffle([...easy,...medium,...hard]);
+ index=0;
+ answers=[];
+ show("quiz");
+ renderQuestion();
+}
+function startAdaptive(){
+ phase="adaptive";
+ const easy=answers.filter(x=>x.q.level===1);
+ const medium=answers.filter(x=>x.q.level===2);
+ const hard=answers.filter(x=>x.q.level===3);
+ const easyRight=easy.filter(x=>x.correct).length;
+ const mediumRight=medium.filter(x=>x.correct).length;
+ const hardRight=hard.filter(x=>x.correct).length;
+ let levels;
+ if(easyRight<=1){
+  // Есть трудности с базовым уровнем
+  levels=[1,1,1,2,2];
+ }else if(mediumRight<=1){
+  // Базовый уровень освоен, средний требует повторения
+  levels=[2,2,2,3,3];
+ }else if(hardRight===0){
+  // Лёгкий и средний уровни освоены, сложный требует практики
+  levels=[3,3,2,2,2];
+ }else{
+  // Все уровни пройдены успешно
+  levels=[3,3,3,2,2];
+ }
+ pool=[];
+ let used=new Set(answers.map(x=>x.q.id));
+ for(const desired of levels){
+  let choices=shuffle(
+   questions.filter(q=>!used.has(q.id)&&q.level===desired)
+  );
+  if(!choices.length){
+   choices=shuffle(
+    questions.filter(q=>!used.has(q.id))
+   );
+  }
+  if(!choices.length) break;
+  const q=choices[0];
+  pool.push(q);
+  used.add(q.id);
+ }
+ index=0;
+ show("quiz");
+ renderQuestion();
+}
+function renderQuestion(){
+ current=pool[index];selected=null;checked=false;
+ $("quizTitle").textContent=phase==="diagnostic"?"Стартовая диагностика":"Персональная подборка";
+ $("quizSub").textContent=phase==="diagnostic"?"5 случайных вопросов помогут определить твой стартовый уровень":"Следующие задания подбираются с учётом твоих ответов";
+ $("progressLabel").textContent=`Задание ${index+1} из ${pool.length}`;
+ $("levelLabel").textContent=phase==="diagnostic"?"Диагностика":`Уровень: ${difficulty(current.level)}`;
+ $("progressBar").style.width=`${index/pool.length*100}%`;
+ $("topicTag").textContent=current.topic;$("difficultyTag").textContent=difficulty(current.level);
+ $("questionText").textContent=current.q;$("questionBody").textContent=current.body||"";
+ $("answerArea").innerHTML="";
+ if(current.code){let code=document.createElement("div");code.className="code";code.textContent=current.code.replace(/\\n/g,"\n");$("answerArea").appendChild(code);}
+ if(current.kind==="choice"){
+  const list=document.createElement("div");list.className="options";
+  current.opts.forEach(opt=>{let b=document.createElement("button");b.className="option";b.textContent=opt;b.onclick=()=>{if(checked)return;selected=opt;[...list.children].forEach(x=>x.classList.toggle("selected",x===b));};list.appendChild(b);});
+  $("answerArea").appendChild(list);
+ }else{
+  const row=document.createElement("div");row.className="answer-row";row.style.marginTop="0";
+  const input=document.createElement("input");input.id="textAnswer";input.placeholder="Введи ответ";input.autocomplete="off";input.onkeydown=e=>{if(e.key==="Enter"&&!checked)checkAnswer();};row.appendChild(input);$("answerArea").appendChild(row);
+ }
+ $("feedbackArea").innerHTML="";$("checkBtn").classList.remove("hidden");$("nextBtn").classList.add("hidden");$("checkBtn").disabled=false;
+}
+function normalize(s){return String(s??"").trim().toLowerCase().replace(/\s+/g,"").replace(",",".");}
+function correctAnswer(q,ans){return (Array.isArray(q.a)?q.a:[q.a]).some(a=>normalize(a)===normalize(ans));}
+function checkAnswer(){
+ if(checked)return;
+ let ans=current.kind==="choice"?selected:$("textAnswer").value;
+ if(!String(ans??"").trim()){toast("Сначала выбери или введи ответ.");return;}
+ checked=true;let ok=correctAnswer(current,ans);
+ answers.push({q:current,answer:ans,correct:ok});
+ $("progressBar").style.width=`${(index+1)/pool.length*100}%`;
+ if(current.kind==="choice"){[...$("answerArea").querySelectorAll(".option")].forEach(b=>{if(correctAnswer(current,b.textContent))b.classList.add("correct");else if(b.textContent===ans&&!ok)b.classList.add("wrong");});}
+ $("feedbackArea").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"Верно! Отличная работа.":"Пока неверно — ничего страшного, разбор будет в конце."}</div>`;
+ $("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=index===pool.length-1?(phase==="diagnostic"?"Подобрать 5 заданий →":"Посмотреть результаты →"):"Следующее задание →";
+}
+function next(){
+ if(!checked)return;
+ if(index<pool.length-1){index++;renderQuestion();return;}
+ if(phase==="diagnostic")startAdaptive();else showResults();
+}
+function showResults(){
+ show("results");const correct=answers.filter(a=>a.correct).length;const total=answers.length;
+ $("scoreNum").textContent=`${correct}/${total}`;$("resultMessage").textContent=correct===total?"Прекрасно! Все ответы верны.":correct>=Math.ceil(total*.6)?"Хороший результат! Есть несколько тем для повторения.":"Это стартовая точка — разбор поможет понять, что повторить.";
+ drawChart();
+ const byTopic={};answers.forEach(a=>{if(!byTopic[a.q.topic])byTopic[a.q.topic]={n:0,r:0};byTopic[a.q.topic].n++;if(a.correct)byTopic[a.q.topic].r++;});
+ $("topicResults").innerHTML=Object.entries(byTopic).map(([t,v])=>`<div class="topic-result"><span>${t}</span><strong>${v.r}/${v.n}</strong></div>`).join("");
+const recommendation = $("recommendation");
+
+const topicPages = {
+  "Системы счисления": "numberSystems",
+  "Информация и кодирование": "information",
+  "Компьютерные сети": "networks",
+  "Электронные таблицы": "spreadsheets",
+  "Логика": "logic",
+  "Алгоритмы": "algorithms",
+  "Файлы и форматы": "filesFormats",
+  "Информационные модели": "infoModels",
+  "Поиск информации": "searchInfo"
+};
+const weakTopics = Object.entries(byTopic)
+  .filter(([topic, result]) =>
+    result.r < result.n && topicPages[topic]
+  )
+  .sort((a, b) =>
+    a[1].r / a[1].n - b[1].r / b[1].n
+  );
+if (weakTopics.length) {
+  recommendation.innerHTML =
+    '<p>Рекомендуем ознакомиться с теорией по темам, ' +
+    'в которых возникли затруднения:</p>' +
+    weakTopics.map(([topic, result]) => `
+      <div style="margin-top:14px">
+        <p><strong>${escapeHtml(topic)}</strong></p>
+        <p class="sub">Правильных ответов: ${result.r} из ${result.n}</p>
+        <button class="primary" onclick="show('${topicPages[topic]}')">
+          Изучить теорию по теме →
+        </button>
+      </div>
+    `).join("");
+} else {
+  recommendation.innerHTML =
+    '<p class="sub">Отличный результат! Ошибок в темах с доступной теорией нет.</p>';
+}
+  saveDiagnosticMistakes();
+  $("reviewList").innerHTML=answers.map((a,i)=>`<article class="review-item"><h3>${i+1}. ${a.q.q}</h3><div class="q-meta"><span class="tag">${a.q.topic}</span><span class="tag">${difficulty(a.q.level)}</span><span class="tag" style="color:${a.correct?'var(--green)':'var(--red)'}">${a.correct?'Верно':'Неверно'}</span></div>${a.q.code?`<div class="code">${a.q.code.replace(/\\n/g,"\n")}</div>`:""}<div class="user-answer">Твой ответ: <b>${escapeHtml(a.answer)}</b> · Правильный ответ: <b>${Array.isArray(a.q.a)?a.q.a[0]:a.q.a}</b></div><div class="solution"><b>Разбор решения</b><br>${a.q.why}</div></article>`).join("");
+if(user){
+ supabaseClient
+  .from("test_results")
+  .insert({
+   user_id: user.id,
+   score: correct,
+   total_questions: total,
+   topic_results: byTopic
+  })
+  .then(({error})=>{
+   if(error){
+    console.error("Ошибка сохранения результата:",error);
+    toast("Не удалось сохранить результат в аккаунте.");
+   }else{
+    toast("Результат сохранён в аккаунте!");
+   }
+  });
+}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function drawChart(){
+ const canvas=$("resultChart"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+ const pad={l:36,r:18,t:20,b:32},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+ ctx.font="12px system-ui";ctx.strokeStyle="#e7e9f3";ctx.fillStyle="#78809a";ctx.lineWidth=1;
+ for(let v=0;v<=1;v+=.25){let y=pad.t+ch*(1-v);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(`${Math.round(v*100)}%`,2,y+4);}
+ if(!answers.length)return;
+ const pts=answers.map((a,i)=>({x:answers.length===1?pad.l+cw/2:pad.l+cw*i/(answers.length-1),y:pad.t+ch*(a.correct?0:1),ok:a.correct}));
+ ctx.strokeStyle="#6869e8";ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+ pts.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle=p.ok?"#16845b":"#c04455";ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle="#68718a";ctx.fillText(`${i+1}`,p.x-3,h-8);});
+}
+async function loadHistory(){
+ if(!user) return;
+ const historyList=$("historyList");
+ historyList.innerHTML='<p class="sub">Загружаем историю...</p>';
+ const {data,error}=await supabaseClient
+  .from("test_results")
+  .select("id, score, total_questions, topic_results, created_at")
+  .eq("user_id",user.id)
+  .order("created_at",{ascending:false});
+ if(error){
+  console.error("Ошибка загрузки истории:",error);
+  historyList.innerHTML='<p class="sub">Не удалось загрузить историю.</p>';
+  return;
+ }
+ if(!data || data.length===0){
+  historyList.innerHTML='<p class="sub">Здесь пока нет результатов.</p>';
+  return;
+ }
+ historyList.innerHTML=data.map(item=>{
+  const date=new Date(item.created_at).toLocaleString("ru-RU",{
+   day:"2-digit",month:"long",year:"numeric",
+   hour:"2-digit",minute:"2-digit"
+  });
+  const percent=Math.round(item.score/item.total_questions*100);
+  return `
+   <div class="panel" style="margin-top:12px;padding:14px">
+    <p><strong>${date}</strong></p>
+    <p>Результат: ${item.score} из ${item.total_questions}</p>
+    <p>Правильных ответов: ${percent}%</p>
+   </div>
+  `;
+ }).join("");
+}
+function showAuth(){
+ show("auth");
+ updateAuthUI();
+ if(user) loadHistory();
+}
+function updateAuthUI(){
+ $("loginTab").className=authMode==="login"?"secondary":"ghost";
+ $("registerTab").className=authMode==="register"?"secondary":"ghost";
+ $("authSubmit").textContent=authMode==="login"?"Войти":"Создать аккаунт";
+ $("authHint").textContent=user
+  ? `Вы вошли как ${user.email}.`
+  : "Войдите или создайте аккаунт, чтобы сохранять результаты на разных устройствах.";
+
+ $("logoutBtn").classList.toggle("hidden",!user);
+ $("historyPanel").classList.toggle("hidden",!user);
+}
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim().toLowerCase();
+ const pass=$("password").value;
+ if(!email || !pass){
+  toast("Заполни все поля.");
+  return;
+ }
+ const {data,error}=authMode==="register"
+  ? await supabaseClient.auth.signUp({email,password:pass})
+  : await supabaseClient.auth.signInWithPassword({email,password:pass});
+ if(error){
+  toast("Ошибка: "+error.message);
+  return;
+ }
+ if(authMode==="register" && !data.session){
+  toast("Проверь почту и подтверди регистрацию.");
+  return;
+ }
+user=data.user;
+updateAuthUI();
+if(user) loadHistory();
+toast(authMode==="register"?"Аккаунт создан!":"Вы вошли!");
+});
+$("logoutBtn").onclick=async()=>{
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){
+  toast("Ошибка выхода: "+error.message);
+  return;
+ }
+ user=null;
+ updateAuthUI();
+ toast("Вы вышли из аккаунта.");
+};
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+ user=session?.user || null;
+ updateAuthUI();
+});
+supabaseClient.auth.getSession().then(({data,error})=>{
+ if(error){
+  toast("Не удалось проверить авторизацию.");
+  return;
+ }
+ user=data.session?.user || null;
+ updateAuthUI();
+});
+$("startBtn").onclick=start;$("checkBtn").onclick=checkAnswer;$("nextBtn").onclick=next;
+$("quitBtn").onclick=()=>show("home");$("homeBtn").onclick=()=>show("home");$("againBtn").onclick=start;
+$("authBtn").onclick=showAuth;
+$("authHomeBtn").onclick=()=>show("home");
+$("theoryBtn").onclick=()=>show("theory");
+$("theoryHomeBtn").onclick=()=>show("home");
+$("numberSystemsCard").onclick=()=>show("numberSystems");
+$("numberSystemsBack").onclick=()=>show("theory");
+$("informationCard").onclick=()=>show("information");
+$("informationBack").onclick=()=>show("theory");
+$("networksCard").onclick=()=>show("networks");
+$("networksBack").onclick=()=>show("theory");
+$("spreadsheetsCard").onclick=()=>show("spreadsheets");
+$("spreadsheetsBack").onclick=()=>show("theory");
+$("logicCard").onclick=()=>show("logic");
+$("logicBack").onclick=()=>show("theory");
+$("algorithmsCard").onclick=()=>show("algorithms");
+$("algorithmsBack").onclick=()=>show("theory");
+const numberQuestions = [
+  {
+    question: "Переведи число 1011₂ в десятичную систему.",
+    answers: ["9", "10", "11", "12"],
+    correct: "11",
+    explanation: "1 × 2³ + 0 × 2² + 1 × 2¹ + 1 × 2⁰ = 8 + 2 + 1 = 11."
+  },
+  {
+    question: "Сколько различных цифр используется в двоичной системе?",
+    answers: ["1", "2", "8", "10"],
+    correct: "2",
+    explanation: "В двоичной системе используются только две цифры: 0 и 1."
+  },
+  {
+    question: "Переведи число 13₁₀ в двоичную систему.",
+    answers: ["1011", "1101", "1110", "1001"],
+    correct: "1101",
+    explanation: "При делении 13 на 2 получаем остатки 1, 0, 1, 1. Читаем снизу вверх: 1101₂."
+  },
+  {
+    question: "Какое наибольшее число можно записать одной цифрой в восьмеричной системе?",
+    answers: ["7", "8", "9", "15"],
+    correct: "7",
+    explanation: "В восьмеричной системе используются цифры от 0 до 7."
+  },
+  {
+    question: "Чему равно число 101₂ в десятичной системе?",
+    answers: ["3", "4", "5", "6"],
+    correct: "5",
+    explanation: "1 × 2² + 0 × 2¹ + 1 × 2⁰ = 4 + 0 + 1 = 5."
+  }
+];
+let numberCurrentQuestion = 0;
+let numberCorrectAnswers = 0;
+let numberAnswered = false;
+function renderNumberQuestion() {
+  const q = numberQuestions[numberCurrentQuestion];
+  $("numberQuestionCount").textContent =
+    `Задание ${numberCurrentQuestion + 1} из ${numberQuestions.length}`;
+  $("numberScore").textContent = `Баллы: ${numberCorrectAnswers}`;
+  $("numberProgressBar").style.width =
+    `${((numberCurrentQuestion + 1) / numberQuestions.length) * 100}%`;
+  $("numberQuestion").textContent = q.question;
+  $("numberPracticeFeedback").innerHTML = "";
+  $("numberPracticeResult").classList.add("hidden");
+  $("numberNextBtn").classList.add("hidden");
+  numberAnswered = false;
+  $("numberAnswers").innerHTML = q.answers.map(answer =>
+    `<button class="secondary number-answer" data-answer="${answer}">${answer}</button>`
+  ).join("");
+  document.querySelectorAll(".number-answer").forEach(button => {
+    button.onclick = () => {
+      if (numberAnswered) return;
+      numberAnswered = true;
+      if (button.dataset.answer === q.correct) {
+        numberCorrectAnswers++;
+        $("numberPracticeFeedback").innerHTML =
+          `<p style="color:#22a06b"><strong>Верно!</strong> ${q.explanation}</p>`;
+      } else {
+        $("numberPracticeFeedback").innerHTML =
+          `<p style="color:#d97706"><strong>Неверно.</strong> Правильный ответ: ${q.correct}.</p><p>${q.explanation}</p>`;
+      }
+      $("numberScore").textContent = `Баллы: ${numberCorrectAnswers}`;
+      $("numberNextBtn").textContent =
+        numberCurrentQuestion === numberQuestions.length - 1
+          ? "Посмотреть результат"
+          : "Следующее задание →";
+      $("numberNextBtn").classList.remove("hidden");
+    };
+  });
+}
+$("numberNextBtn").onclick = () => {
+  if (numberCurrentQuestion < numberQuestions.length - 1) {
+    numberCurrentQuestion++;
+    renderNumberQuestion();
+  } else {
+    $("numberQuestion").textContent = "Тренировка завершена!";
+    $("numberAnswers").innerHTML = "";
+    $("numberPracticeFeedback").innerHTML = "";
+    $("numberNextBtn").classList.add("hidden");
+    $("numberProgressBar").style.width = "100%";
+    $("numberPracticeResult").innerHTML =
+      `<h3>Твой результат: ${numberCorrectAnswers} из ${numberQuestions.length}</h3>
+       <p>${numberCorrectAnswers === 5
+         ? "Отличная работа! Все задания выполнены правильно."
+         : "Хороший старт! Повтори объяснения и попробуй ещё раз."}</p>
+       <button class="primary" id="numberRestartBtn">Пройти ещё раз</button>`;
+    $("numberPracticeResult").classList.remove("hidden");
+    $("numberRestartBtn").onclick = () => {
+      numberCurrentQuestion = 0;
+      numberCorrectAnswers = 0;
+      renderNumberQuestion();
+    };
+  }
+};
+renderNumberQuestion();
+document.querySelectorAll(".info-answer").forEach(button=>{
+  button.onclick=()=>{
+    const feedback=$("infoPracticeFeedback");
+    if(button.dataset.answer==="15"){
+      feedback.innerHTML='<p style="color:#22a06b"><strong>Верно!</strong> 15 × 8 = 120 бит. 120 : 8 = 15 байт.</p>';
+    }else{
+      feedback.innerHTML='<p style="color:#d97706"><strong>Пока неверно.</strong> Сначала умножь количество символов на 8 бит, затем переведи биты в байты.</p>';
+    }
+  };
+});
+const networkQuestions = [
+  {
+    question: "Что такое локальная компьютерная сеть?",
+    answers: [
+      "Сеть, объединяющая устройства на небольшой территории",
+      "Всемирная сеть компьютеров",
+      "Программа для обработки информации",
+      "Способ хранения файлов"
+    ],
+    correct: "Сеть, объединяющая устройства на небольшой территории",
+    explanation: "Локальная сеть (LAN) объединяет устройства, например, в одном доме, школе или офисе."
+  },
+  {
+    question: "Как называется всемирная компьютерная сеть?",
+    answers: ["LAN", "Интернет", "Bluetooth", "Wi-Fi"],
+    correct: "Интернет",
+    explanation: "Интернет — глобальная система взаимосвязанных компьютерных сетей."
+  },
+  {
+    question: "Какое устройство соединяет разные сети и передаёт между ними данные?",
+    answers: ["Монитор", "Клавиатура", "Маршрутизатор", "Принтер"],
+    correct: "Маршрутизатор",
+    explanation: "Маршрутизатор (роутер) передаёт данные между сетями и помогает устройствам подключаться к Интернету."
+  },
+  {
+    question: "Сколько числовых частей содержит IPv4-адрес?",
+    answers: ["Две", "Три", "Четыре", "Пять"],
+    correct: "Четыре",
+    explanation: "IPv4-адрес состоит из четырёх чисел, разделённых точками. Например: 192.168.1.10."
+  },
+  {
+    question: "Что такое доменное имя?",
+    answers: [
+      "Название интернет-ресурса, удобное для человека",
+      "Пароль от компьютера",
+      "Тип компьютерной сети",
+      "Модель маршрутизатора"
+    ],
+    correct: "Название интернет-ресурса, удобное для человека",
+    explanation: "Доменное имя, например example.com, позволяет обращаться к интернет-ресурсам без запоминания IP-адреса."
+  }
+];
+let networkCurrentQuestion = 0;
+let networkCorrectAnswers = 0;
+let networkAnswered = false;
+function renderNetworkQuestion() {
+  const q = networkQuestions[networkCurrentQuestion];
+  $("networkQuestionCount").textContent =
+    `Задание ${networkCurrentQuestion + 1} из ${networkQuestions.length}`;
+  $("networkScore").textContent =
+    `Баллы: ${networkCorrectAnswers}`;
+  $("networkProgressBar").style.width =
+    `${((networkCurrentQuestion + 1) / networkQuestions.length) * 100}%`;
+  $("networkQuestion").textContent = q.question;
+  $("networkPracticeFeedback").innerHTML = "";
+  $("networkPracticeResult").classList.add("hidden");
+  $("networkNextBtn").classList.add("hidden");
+  networkAnswered = false;
+  $("networkAnswers").innerHTML = q.answers.map(answer =>
+    `<button class="secondary network-answer" data-answer="${answer}">${answer}</button>`
+  ).join("");
+  document.querySelectorAll(".network-answer").forEach(button => {
+    button.onclick = () => {
+      if (networkAnswered) return;
+      networkAnswered = true;
+      if (button.dataset.answer === q.correct) {
+        networkCorrectAnswers++;
+        $("networkPracticeFeedback").innerHTML =
+          `<p style="color:#22a06b"><strong>Верно!</strong> ${q.explanation}</p>`;
+      } else {
+        $("networkPracticeFeedback").innerHTML =
+          `<p style="color:#d97706"><strong>Неверно.</strong> Правильный ответ: ${q.correct}.</p><p>${q.explanation}</p>`;
+      }
+      $("networkScore").textContent =
+        `Баллы: ${networkCorrectAnswers}`;
+      $("networkNextBtn").textContent =
+        networkCurrentQuestion === networkQuestions.length - 1
+          ? "Посмотреть результат"
+          : "Следующее задание →";
+      $("networkNextBtn").classList.remove("hidden");
+    };
+  });
+}
+$("networkNextBtn").onclick = () => {
+  if (networkCurrentQuestion < networkQuestions.length - 1) {
+    networkCurrentQuestion++;
+    renderNetworkQuestion();
+  } else {
+    $("networkQuestion").textContent = "Тренировка завершена!";
+    $("networkAnswers").innerHTML = "";
+    $("networkPracticeFeedback").innerHTML = "";
+    $("networkNextBtn").classList.add("hidden");
+    $("networkProgressBar").style.width = "100%";
+    $("networkPracticeResult").innerHTML =
+      `<h3>Твой результат: ${networkCorrectAnswers} из ${networkQuestions.length}</h3>
+    <p>${networkCorrectAnswers === 5
+         ? "Отличная работа! Все задания выполнены правильно."
+         : "Хороший старт! Повтори материал и попробуй ещё раз."}</p>
+       <button class="primary" id="networkRestartBtn">Пройти ещё раз</button>`;
+    $("networkPracticeResult").classList.remove("hidden");
+    $("networkRestartBtn").onclick = () => {
+      networkCurrentQuestion = 0;
+      networkCorrectAnswers = 0;
+      renderNetworkQuestion();
+    };
+  }
+};
+renderNetworkQuestion();
+document.querySelectorAll("#spreadsheetAnswers .answer-btn").forEach(button=>{
+  button.onclick=()=>{
+    const feedback=$("spreadsheetPracticeFeedback");
+    if(button.dataset.answer==="2"){
+      feedback.innerHTML='<p style="color:#22a06b"><strong>Верно!</strong> Формула начинается со знака =, а SUM(A1:A5) вычисляет сумму значений диапазона.</p>';
+    }else{
+      feedback.innerHTML='<p style="color:#d97706"><strong>Пока неверно.</strong> Вспомни: любая формула начинается со знака =. Для суммы используется функция SUM.</p>';
+    }
+  };
+});
+const logicQuestions = [
+  {
+    question: "Какое значение принимает НЕ 1?",
+    answers: ["0", "1", "2", "Не определено"],
+    correct: 0
+  },
+  {
+    question: "Когда выражение A И B истинно?",
+    answers: [
+      "Когда истинно хотя бы одно высказывание",
+      "Когда оба высказывания истинны",
+      "Когда оба высказывания ложны",
+      "Всегда"
+    ],
+    correct: 1
+  },
+  {
+    question: "Когда выражение A ИЛИ B ложно?",
+    answers: [
+      "Когда A истинно",
+      "Когда B истинно",
+      "Когда оба высказывания ложны",
+      "Когда оба высказывания истинны"
+    ],
+    correct: 2
+  },
+  {
+    question: "Сколько строк будет в таблице истинности для трёх переменных?",
+    answers: ["3", "6", "8", "9"],
+    correct: 2
+  },
+  {
+    question: "Какая операция выполняется первой, если нет скобок?",
+    answers: ["ИЛИ", "И", "НЕ", "Все одновременно"],
+    correct: 2
+  }
+];
+let logicCurrentQuestion = 0;
+let logicCorrectAnswers = 0;
+let logicAnswered = false;
+function renderLogicQuestion() {
+  const q = logicQuestions[logicCurrentQuestion];
+  $("logicQuestionCount").textContent =
+    `Задание ${logicCurrentQuestion + 1} из ${logicQuestions.length}`;
+  $("logicScore").textContent =
+    `Баллы: ${logicCorrectAnswers}`;
+  $("logicQuestion").textContent = q.question;
+  $("logicAnswers").innerHTML = q.answers.map((answer, index) =>
+    `<button class="answer-btn" data-index="${index}">${answer}</button>`
+  ).join("");
+  $("logicPracticeFeedback").innerHTML = "";
+  $("logicNextBtn").classList.add("hidden");
+  logicAnswered = false;
+  document.querySelectorAll("#logicAnswers .answer-btn").forEach(button => {
+    button.onclick = () => {
+      if (logicAnswered) return;
+      logicAnswered = true;
+      const selected = Number(button.dataset.index);
+      const feedback = $("logicPracticeFeedback");
+      if (selected === q.correct) {
+        logicCorrectAnswers++;
+        feedback.innerHTML =
+          '<p style="color:#22a06b"><strong>Верно!</strong> Отличная работа.</p>';
+      } else {
+        feedback.innerHTML =
+          `<p style="color:#d97706"><strong>Неверно.</strong> Правильный ответ: ${q.answers[q.correct]}.</p>`;
+      }
+      $("logicScore").textContent = `Баллы: ${logicCorrectAnswers}`;
+      $("logicNextBtn").classList.remove("hidden");
+
+      $("logicNextBtn").textContent =
+        logicCurrentQuestion === logicQuestions.length - 1
+          ? "Завершить тест"
+          : "Следующий вопрос";
+    };
+  });
+}
+function finishLogicPractice() {
+  ["logicQuestionCount", "logicScore", "logicQuestion",
+   "logicAnswers", "logicPracticeFeedback", "logicNextBtn"]
+    .forEach(id => $(id).classList.add("hidden"));
+  $("logicPracticeResult").innerHTML =
+    `<h3>Тест завершён!</h3>
+     <p>Твой результат: <strong>${logicCorrectAnswers} из ${logicQuestions.length}</strong>.</p>`;
+  $("logicRestartBtn").classList.remove("hidden");
+}
+$("logicNextBtn").onclick = () => {
+  if (logicCurrentQuestion === logicQuestions.length - 1) {
+    finishLogicPractice();
+  } else {
+    logicCurrentQuestion++;
+    renderLogicQuestion();
+  }
+};
+$("logicRestartBtn").onclick = () => {
+  logicCurrentQuestion = 0;
+  logicCorrectAnswers = 0;
+  $("logicPracticeResult").innerHTML = "";
+  $("logicRestartBtn").classList.add("hidden");
+  ["logicQuestionCount", "logicScore", "logicQuestion",
+   "logicAnswers"].forEach(id => $(id).classList.remove("hidden"));
+  renderLogicQuestion();
+};
+renderLogicQuestion();
+const algorithmQuestions = [
+  {
+    question: "Что такое алгоритм?",
+    answers: [
+      "Набор случайных команд",
+      "Точная последовательность команд для решения задачи",
+      "Любая компьютерная программа",
+      "Язык программирования"
+    ],
+    correct: 1
+  },
+  {
+    question: "Какое свойство означает, что алгоритм состоит из отдельных шагов?",
+    answers: [
+      "Результативность",
+      "Массовость",
+      "Дискретность",
+      "Определённость"
+    ],
+    correct: 2
+  },
+  {
+    question: "Какой вид алгоритма предполагает повторение команд?",
+    answers: [
+      "Линейный",
+      "Разветвляющийся",
+      "Циклический",
+      "Последовательный"
+    ],
+    correct: 2
+  },
+  {
+    question: "Какая фигура в блок-схеме обозначает проверку условия?",
+    answers: [
+      "Овал",
+      "Прямоугольник",
+      "Параллелограмм",
+      "Ромб"
+    ],
+    correct: 3
+  },
+  {
+    question: "Какой результат выведет программа?\na = 4\nb = 6\nprint(a + b)",
+    answers: ["4", "6", "10", "24"],
+    correct: 2
+  }
+];
+let algCurrentQuestion = 0;
+let algCorrectAnswers = 0;
+let algAnswered = false;
+function renderAlgorithmQuestion() {
+  const q = algorithmQuestions[algCurrentQuestion];
+  $("algQuestionCount").textContent =
+    `Задание ${algCurrentQuestion + 1} из ${algorithmQuestions.length}`;
+  $("algScore").textContent =
+    `Баллы: ${algCorrectAnswers}`;
+  $("algQuestion").textContent = q.question;
+  $("algAnswers").innerHTML = q.answers.map((answer, index) =>
+    `<button class="answer-btn" data-index="${index}">${answer}</button>`
+  ).join("");
+  $("algPracticeFeedback").innerHTML = "";
+  $("algNextBtn").classList.add("hidden");
+  algAnswered = false;
+  document.querySelectorAll("#algAnswers .answer-btn").forEach(button => {
+    button.onclick = () => {
+      if (algAnswered) return;
+      algAnswered = true;
+      const selected = Number(button.dataset.index);
+      const feedback = $("algPracticeFeedback");
+      if (selected === q.correct) {
+        algCorrectAnswers++;
+        feedback.innerHTML =
+          '<p style="color:#22a06b"><strong>Верно!</strong> Отличная работа.</p>';
+      } else {
+        feedback.innerHTML =
+          `<p style="color:#d97706"><strong>Неверно.</strong> Правильный ответ: ${q.answers[q.correct]}.</p>`;
+      }
+      $("algScore").textContent = `Баллы: ${algCorrectAnswers}`;
+      $("algNextBtn").classList.remove("hidden");
+      $("algNextBtn").textContent =
+        algCurrentQuestion === algorithmQuestions.length - 1
+          ? "Завершить тест"
+          : "Следующий вопрос";
+    };
+  });
+}
+function finishAlgorithmPractice() {
+  ["algQuestionCount", "algScore", "algQuestion",
+   "algAnswers", "algPracticeFeedback", "algNextBtn"]
+    .forEach(id => $(id).classList.add("hidden"));
+  $("algPracticeResult").innerHTML =
+    `<h3>Тест завершён!</h3>
+     <p>Твой результат: <strong>${algCorrectAnswers} из ${algorithmQuestions.length}</strong>.</p>`;
+  $("algRestartBtn").classList.remove("hidden");
+}
+$("algNextBtn").onclick = () => {
+  if (algCurrentQuestion === algorithmQuestions.length - 1) {
+    finishAlgorithmPractice();
+  } else {
+    algCurrentQuestion++;
+    renderAlgorithmQuestion();
+  }
+};
+$("algRestartBtn").onclick = () => {
+  algCurrentQuestion = 0;
+  algCorrectAnswers = 0;
+  $("algPracticeResult").innerHTML = "";
+  $("algRestartBtn").classList.add("hidden");
+  ["algQuestionCount", "algScore", "algQuestion",
+   "algAnswers", "algPracticeFeedback"]
+    .forEach(id => $(id).classList.remove("hidden"));
+  renderAlgorithmQuestion();
+};
+renderAlgorithmQuestion();
+
+// --- Дополнительные разделы: банк заданий, работа над ошибками и прогресс ---
+const PRACTICE_WRONG_KEY = "infotrack_wrong_questions_v1";
+const PRACTICE_STATS_KEY = "infotrack_practice_stats_v1";
+function readLocalArray(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[];}catch(e){return [];}}
+function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){console.warn("Не удалось сохранить локальные данные",e);}}
+function getWrongQuestionIds(){return readLocalArray(PRACTICE_WRONG_KEY);}
+function saveDiagnosticMistakes(){
+  const wrong=new Set(getWrongQuestionIds());
+  answers.filter(item=>!item.correct).forEach(item=>wrong.add(item.q.id));
+  writeLocal(PRACTICE_WRONG_KEY,[...wrong]);
+}
+function getPracticeStats(){
+  try{return Object.assign({total:0,correct:0},JSON.parse(localStorage.getItem(PRACTICE_STATS_KEY)||"{}"));}
+  catch(e){return {total:0,correct:0};}
+}
+function updatePracticeStats(correct){
+  const stats=getPracticeStats();stats.total++;if(correct)stats.correct++;
+  writeLocal(PRACTICE_STATS_KEY,stats);updatePracticeCounters();
+}
+function updatePracticeCounters(){
+  const stats=getPracticeStats();const wrong=getWrongQuestionIds();
+  if($("practiceTotalStat"))$("practiceTotalStat").textContent=stats.total;
+  if($("practiceCorrectStat"))$("practiceCorrectStat").textContent=stats.total?Math.round(stats.correct/stats.total*100)+"%":"0%";
+  if($("practiceMistakesStat"))$("practiceMistakesStat").textContent=wrong.length;
+}
+const practiceTopics=[...new Set(questions.map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,"ru"));
+function initPracticeFilters(){
+  const select=$("bankTopic");if(!select)return;
+  select.innerHTML='<option value="all">Все темы</option>'+practiceTopics.map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+  renderPracticeBank();updatePracticeCounters();
+}
+let bankVisibleCount=15;
+function getFilteredBank(){
+  const term=($("bankSearch")?.value||"").trim().toLowerCase();
+  const topic=$("bankTopic")?.value||"all";const level=$("bankLevel")?.value||"all";
+  return questions.filter(q=>(topic==="all"||q.topic===topic)&&(level==="all"||String(q.level)===level)&&(!term||[q.q,q.body,q.topic,q.code||""].join(" ").toLowerCase().includes(term)));
+}
+function renderPracticeBank(){
+  const list=$("practiceBankList");if(!list)return;
+  const filtered=getFilteredBank();const shown=filtered.slice(0,bankVisibleCount);
+  $("bankCount").textContent=`Найдено заданий: ${filtered.length} из ${questions.length}`;
+  if(!shown.length){list.innerHTML='<div class="empty-state">По этим фильтрам заданий не найдено. Измени запрос или выбери другую тему.</div>';}
+  else list.innerHTML=shown.map(q=>`<article class="bank-item"><div><div class="bank-tags"><span class="tag">${escapeHtml(q.topic)}</span><span class="tag">${difficulty(q.level)}</span>${getWrongQuestionIds().includes(q.id)?'<span class="tag" style="color:var(--red)">Была ошибка</span>':''}</div><h3>${escapeHtml(q.q)}</h3><p>${q.kind==="choice"?"Выбор ответа":"Ввод ответа"}${q.code?" · Есть фрагмент кода":""}</p></div><button class="secondary" onclick="startSinglePractice('${q.id}')">Решить →</button></article>`).join("");
+  $("showMoreBank").classList.toggle("hidden",filtered.length<=bankVisibleCount);
+}
+let practiceQueue=[],practiceIndex=0,practiceSelected=null,practiceAnswered=false,practiceCorrectCount=0;
+function startPracticeQueue(items,title){
+  if(!items.length){toast("В этой подборке пока нет заданий.");return;}
+  practiceQueue=items;practiceIndex=0;practiceCorrectCount=0;practiceSelected=null;practiceAnswered=false;
+  $("practiceSession").classList.remove("hidden");
+  $("practiceSession").scrollIntoView({behavior:"smooth",block:"start"});
+  $("practiceRunScore").textContent=title||"Тренировка";
+  renderPracticeQuestion();
+}
+function startSinglePractice(id){const q=questions.find(item=>item.id===id);if(q)startPracticeQueue([q],"Одно задание");}
+function openMistakesPractice(){
+  show("practice");const ids=new Set(getWrongQuestionIds());
+  const items=shuffle(questions.filter(q=>ids.has(q.id)));
+  startPracticeQueue(items,"Работа над ошибками");
+}
+function renderPracticeQuestion(){
+  const q=practiceQueue[practiceIndex];practiceSelected=null;practiceAnswered=false;
+  $("practiceRunCount").textContent=`Задание ${practiceIndex+1} из ${practiceQueue.length}`;
+  $("practiceRunTopic").textContent=q.topic;$("practiceRunLevel").textContent=difficulty(q.level);
+  $("practiceRunQuestion").textContent=q.q;$("practiceRunBody").textContent=q.body||"";
+  $("practiceRunCode").innerHTML=q.code?`<div class="code">${escapeHtml(q.code)}</div>`:"";
+  $("practiceRunProgress").style.width=`${practiceIndex/practiceQueue.length*100}%`;
+  $("practiceRunFeedback").innerHTML="";$("practiceNextBtn").classList.add("hidden");$("practiceCheckBtn").classList.remove("hidden");
+  $("practiceRunAnswers").innerHTML="";$("practiceRunInput").classList.toggle("hidden",q.kind==="choice");$("practiceRunInput").value="";
+  if(q.kind==="choice"){
+    $("practiceRunAnswers").innerHTML=q.opts.map((option,i)=>`<button class="practice-option" data-choice="${i}">${escapeHtml(option)}</button>`).join("");
+    $("practiceRunAnswers").querySelectorAll("button").forEach(button=>button.onclick=()=>{
+      if(practiceAnswered)return;practiceSelected=q.opts[Number(button.dataset.choice)];
+      $("practiceRunAnswers").querySelectorAll("button").forEach(b=>b.classList.toggle("selected",b===button));
+    });
+  }
+  $("practiceRunScore").textContent=`Верно: ${practiceCorrectCount}`;
+}
+function checkPracticeAnswer(){
+  if(practiceAnswered)return;const q=practiceQueue[practiceIndex];
+  const answer=q.kind==="choice"?practiceSelected:$("practiceRunInput").value;
+  if(!String(answer??"").trim()){toast("Сначала выбери или введи ответ.");return;}
+  practiceAnswered=true;const ok=correctAnswer(q,answer);updatePracticeStats(ok);
+  const wrong=new Set(getWrongQuestionIds());if(ok)wrong.delete(q.id);else wrong.add(q.id);writeLocal(PRACTICE_WRONG_KEY,[...wrong]);
+  if(ok)practiceCorrectCount++;
+  if(q.kind==="choice")$("practiceRunAnswers").querySelectorAll("button").forEach((button,i)=>{
+    button.disabled=true;if(q.opts[i]=== (Array.isArray(q.a)?q.a[0]:q.a))button.classList.add("correct");else if(q.opts[i]===answer&&!ok)button.classList.add("incorrect");
+  });
+  const correct=Array.isArray(q.a)?q.a[0]:q.a;
+  $("practiceRunFeedback").innerHTML=`<div class="practice-feedback ${ok?"good":"bad"}"><strong>${ok?"Верно!":"Пока неверно."}</strong> ${ok?"":"Правильный ответ: "+escapeHtml(correct)+". "}${escapeHtml(q.why||"")}</div>`;
+  $("practiceRunScore").textContent=`Верно: ${practiceCorrectCount}`;
+  $("practiceCheckBtn").classList.add("hidden");$("practiceNextBtn").classList.remove("hidden");
+  $("practiceNextBtn").textContent=practiceIndex===practiceQueue.length-1?"Завершить тренировку":"Следующее задание →";
+  updatePracticeCounters();
+}
+function nextPracticeQuestion(){
+  if(!practiceAnswered)return;
+  if(practiceIndex<practiceQueue.length-1){practiceIndex++;renderPracticeQuestion();return;}
+  const total=practiceQueue.length,correct=practiceCorrectCount;
+  $("practiceRunCount").textContent="Тренировка завершена";$("practiceRunProgress").style.width="100%";
+  $("practiceRunQuestion").textContent=`Твой результат: ${correct} из ${total}`;
+  $("practiceRunBody").textContent=correct===total?"Отличная работа! Все ответы верны.":"Посмотри разбор ошибок и попробуй ещё раз.";
+  $("practiceRunCode").innerHTML="";$("practiceRunAnswers").innerHTML="";$("practiceRunInput").classList.add("hidden");$("practiceRunFeedback").innerHTML="";
+  $("practiceCheckBtn").classList.add("hidden");$("practiceNextBtn").classList.add("hidden");
+  $("practiceRunScore").textContent=`Верных ответов: ${correct}/${total}`;
+  updatePracticeCounters();
+}
+function showProgress(){show("progress");loadProgressPage();}
+async function loadProgressPage(){
+  const stats=getPracticeStats();$("progressPracticeCount").textContent=stats.total;
+  $("progressPracticeSummary").textContent=stats.total?`В самостоятельных тренировках решено ${stats.total} заданий. Правильных ответов: ${stats.correct} (${Math.round(stats.correct/stats.total*100)}%). В списке ошибок сейчас ${getWrongQuestionIds().length} заданий.`:"Ты ещё не проходил(а) самостоятельные тренировки. Открой практику и реши несколько заданий.";
+  $("progressTestsCount").textContent="—";$("progressLastScore").textContent="—";
+  if(!user){$("progressTopics").innerHTML='<div class="empty-state">Чтобы видеть историю диагностик и статистику по темам, войди в аккаунт. Самостоятельная практика доступна и без регистрации.</div>';
+    $("progressHistory").innerHTML='<div class="empty-state">Войди в аккаунт, чтобы загрузить сохранённые результаты диагностик.</div>';return;}
+  $("progressTopics").innerHTML='<p class="sub">Загружаем статистику...</p>';$("progressHistory").innerHTML='<p class="sub">Загружаем историю...</p>';
+  const {data,error}=await supabaseClient.from("test_results").select("id, score, total_questions, topic_results, created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20);
+  if(error){console.error("Ошибка загрузки прогресса:",error);$("progressTopics").innerHTML='<div class="empty-state">Не удалось загрузить статистику. Попробуй обновить страницу.</div>';$("progressHistory").innerHTML="";return;}
+  if(!data||!data.length){$("progressTestsCount").textContent="0";$("progressTopics").innerHTML='<div class="empty-state">Пока нет диагностик. Пройди тест, чтобы здесь появились результаты.</div>';$("progressHistory").innerHTML='<div class="empty-state">История пока пуста.</div>';return;}
+  $("progressTestsCount").textContent=data.length;const last=data[0];$("progressLastScore").textContent=`${last.score}/${last.total_questions}`;
+  const topics=last.topic_results||{};const entries=Object.entries(topics);
+  $("progressTopics").innerHTML=entries.length?entries.map(([topic,result])=>{const percent=result.n?Math.round(result.r/result.n*100):0;return `<div class="topic-progress"><div class="topic-progress-head"><span>${escapeHtml(topic)}</span><strong>${result.r}/${result.n} · ${percent}%</strong></div><div class="topic-progress-track"><span style="width:${percent}%"></span></div></div>`;}).join(""):'<div class="empty-state">Нет данных по темам в последней диагностике.</div>';
+  $("progressHistory").innerHTML=data.map(item=>{const date=new Date(item.created_at).toLocaleString("ru-RU",{day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});const percent=Math.round(item.score/item.total_questions*100);return `<div class="bank-item"><div><h3>${date}</h3><p>Результат: ${item.score} из ${item.total_questions} · ${percent}% правильных ответов</p></div><span class="tag">${percent>=80?"Отлично":percent>=50?"Есть прогресс":"Нужно повторить"}</span></div>`;}).join("");
+}
+function initMiniTheoryChecks(){
+  document.querySelectorAll(".mini-theory-answer").forEach(button=>button.onclick=()=>{
+    const panel=button.closest(".panel");const feedback=panel.querySelector("[id$='-feedback']");
+    panel.querySelectorAll(".mini-theory-answer").forEach(b=>b.disabled=true);
+    if(button.dataset.correct==="true")feedback.innerHTML='<p style="color:var(--green)"><strong>Верно!</strong> Отличная работа.</p>';
+    else feedback.innerHTML='<p style="color:var(--red)"><strong>Не совсем.</strong> Повтори материал выше и попробуй ещё раз после обновления страницы.</p>';
+  });
+}
+$("practiceBtn").onclick=()=>{show("practice");updatePracticeCounters();renderPracticeBank();};
+$("progressBtn").onclick=showProgress;
+$("helpBtn").onclick=()=>show("help");
+$("bankSearch").addEventListener("input",()=>{bankVisibleCount=15;renderPracticeBank();});
+$("bankTopic").addEventListener("change",()=>{bankVisibleCount=15;renderPracticeBank();});
+$("bankLevel").addEventListener("change",()=>{bankVisibleCount=15;renderPracticeBank();});
+$("showMoreBank").onclick=()=>{bankVisibleCount+=15;renderPracticeBank();};
+$("startFilteredPractice").onclick=()=>{const items=shuffle(getFilteredBank()).slice(0,10);startPracticeQueue(items,"Тематическая тренировка");};
+$("startMistakesPractice").onclick=openMistakesPractice;
+$("practiceCheckBtn").onclick=checkPracticeAnswer;
+$("practiceNextBtn").onclick=nextPracticeQuestion;
+$("practiceExitBtn").onclick=()=>{$("practiceSession").classList.add("hidden");toast("Тренировка завершена.");};
+$("resultsMistakesBtn").onclick=openMistakesPractice;
+$("filesFormatsCard").onclick=()=>show("filesFormats");
+$("infoModelsCard").onclick=()=>show("infoModels");
+$("searchInfoCard").onclick=()=>show("searchInfo");
+initPracticeFilters();initMiniTheoryChecks();
+
+$("loginTab").onclick=()=>{authMode="login";updateAuthUI();};$("registerTab").onclick=()=>{authMode="register";updateAuthUI();};
+updateAuthUI();
+</script>
+</body>
+</html>
